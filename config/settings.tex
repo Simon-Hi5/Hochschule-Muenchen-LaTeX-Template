@@ -1,11 +1,13 @@
 % LTeX: enabled=false
 
-% Bibliography file
-\addbibresource{config/literature.bib}
+% Custom column types for tables
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % Do not stretch the page contents to the bottom
 \raggedbottom
 
+\onehalfspacing
 % Reduce hyphenation
 \tolerance=500
 \emergencystretch=2em
@@ -20,7 +22,7 @@
 \interlinepenalty=500
 
 % Margins (Left, Right, Top, Bottom)
-\marginsize{25mm}{25mm}{20mm}{20mm}
+\marginsize{25mm}{25mm}{25mm}{25mm}
 
 % Chapter title formatting
 \titleformat{\chapter}
@@ -49,33 +51,34 @@
 
 % Define a custom style for listings
 \lstdefinestyle{custom_listing_style}{
-language=Python,
-basicstyle=\ttfamily\small,
-columns=fullflexible,
-keepspaces=true,
-frame=tb,
-rulecolor=\color{black},
-numbers=left,
-xleftmargin=2em,
-framexleftmargin=1.5em,
-numberstyle=\scriptsize,
-numbersep=8pt,
-stepnumber=1,
-breaklines=true,
-tabsize=4,
-belowcaptionskip=12pt,
-showstringspaces=false
-morekeywords={self},
-sensitive=true,
-emph={},
-morestring=[b]",
-morecomment=[l]{//},
-keywordstyle=\color{keywordcolor},
-stringstyle=\color{stringcolor},
-commentstyle=\color{commentcolor},
-emphstyle=\color{emphcolor},
-escapeinside={(*@}{@*)}
+  language=Python,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=tb,
+  rulecolor=\color{black},
+  numbers=left,
+  xleftmargin=2em,
+  framexleftmargin=1.5em,
+  numberstyle=\scriptsize,
+  numbersep=8pt,
+  stepnumber=1,
+  breaklines=true,
+  tabsize=4,
+  belowcaptionskip=12pt,
+  showstringspaces=false,
+  morekeywords={self},
+  sensitive=true,
+  emph={},
+  morestring=[b]",
+  morecomment=[l]{//},
+  keywordstyle=\color{keywordcolor},
+  stringstyle=\color{stringcolor},
+  commentstyle=\color{commentcolor},
+  emphstyle=\color{emphcolor},
+  escapeinside={(*@}{@*)}
 }
+
 \lstset{style=custom_listing_style}
 
 % Increase vertical padding for tables
@@ -83,9 +86,17 @@ escapeinside={(*@}{@*)}
 
 % Header and footer
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+\fancyhf{} % clear all header/footer
 \fancyhead[L]{\thechapter\hspace{1.0em}\leftmark}
-\fancyhead[R]{}
-\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\thepage}
+
+% Make plain style (frontmatter, chapter openings, appendix) match
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
 
 % Adjust headheight for header
 \setlength{\headheight}{15pt}
@@ -103,8 +114,8 @@ escapeinside={(*@}{@*)}
   {
     \setlength{\tabcolsep}{2pt}%
     \begin{longtable}[l]{@{}p{2.5cm}@{}p{\dimexpr\linewidth-2.5cm}@{}}
-      }
-      {
+    }
+    {
     \end{longtable}
   }
 

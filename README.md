@@ -1,100 +1,100 @@
-[![Deutsch](https://img.shields.io/badge/DE-Deutsch-0A84FF?style=for-the-badge&logo=google-translate&logoColor=0A84FF)](https://github.com/Simon-Hi5/Hochschule-Muenchen-LaTeX-Template)&emsp;
-[![English](https://img.shields.io/badge/EN-English-lightgrey?style=for-the-badge&logo=google-translate&logoColor=lightgrey)](https://github.com/Simon-Hi5/Hochschule-Muenchen-LaTeX-Template/tree/english)
+[![Deutsch](https://img.shields.io/badge/DE-Deutsch-lightgrey?style=for-the-badge&logo=google-translate&logoColor=lightgrey)](https://github.com/Simon-Hi5/Hochschule-Muenchen-LaTeX-Template)&emsp;
+[![English](https://img.shields.io/badge/EN-English-0A84FF?style=for-the-badge&logo=google-translate&logoColor=0A84FF)](https://github.com/Simon-Hi5/Hochschule-Muenchen-LaTeX-Template/tree/english)
 
-# LaTeX-Vorlage für Abschlussarbeiten an der Hochschule München
+# LaTeX Template for Theses at HM Hochschule München University of Applied Sciences
 
-Eine einfach zu verwendende, modulare LaTeX-Vorlage für Seminar-, Bachelor- und Masterarbeiten, die sich an den üblichen Konventionen der Hochschule München orientiert. Dieses Repository enthält ein komplettes Beispielprojekt, das direkt in Overleaf geöffnet oder lokal kompiliert werden kann.
+An easy-to-use, modular LaTeX template for seminar papers, bachelor and master theses tailored to conventions commonly used at Hochschule München. This repository contains a complete example project, ready to open on Overleaf or compile locally.
 
-[![PDF](https://img.shields.io/badge/View_PDF-Thesis_Template-red?style=for-the-badge&logo=readdotcv&logoColor=red)](Thesis-Template.pdf)
+[![View PDF](https://img.shields.io/badge/View_PDF-Thesis_Template-red?style=for-the-badge&logo=readdotcv&logoColor=red)](Thesis-Template.pdf)
 
 ## Highlights
 
-- Modulare Struktur: separate Dateien für Vorspann, Kapitel, Konfiguration und Schlussteil.
-- Unterstützung für Literaturverwaltung mit BibLaTeX und Biber.
-- Unterstützung für Abbildungen, Tabellen, Algorithmen/Pseudocode, Quellcode-Listings, Abkürzungs-/Glossarverzeichnisse und Anhänge.
-- Ein Makefile für einen einfachen Build-Prozess.
-- VS Code-Konfiguration (Erweiterungen und Einstellungen) für PDF-Erstellung, Formatierung, Linting und Rechtschreibprüfung.
+- Modular structure: separate files for frontmatter, chapters, configuration, and backmatter.
+- Bibliography support with BibLaTeX and Biber.
+- Support for figures, tables, algorithms/pseudocode, code listings, abbreviations/glossaries, and appendices.
+- A Makefile for an easy build workflow.
+- VS Code configuration (extensions and settings) for building PDF, formatting, linting, and spell checking
 
-## Schnellstart
+## Quick Start
 
-Öffne das Projekt in [Overleaf](https://www.overleaf.com/read/sgmwpkppjwvh#91c355). Stelle sicher, dass du eingeloggt bist oder ein kostenloses Overleaf-Konto erstellt hast, da du das Projekt sonst nicht kopieren kannst. Klicke oben links auf `Menu → Copy Project`, um eine eigene Kopie des Projekts zu erstellen. Danach kannst du sofort loslegen. Es ist keine lokale Einrichtung erforderlich. Je nach Projektgröße reicht die kostenlose Overleaf-Version eventuell nicht aus.
+Open the project in [Overleaf](https://www.overleaf.com/read/sgmwpkppjwvh#91c355). Make sure to log in or create a free Overleaf account first, as you won’t be able to copy the project otherwise. Click on `Menu → Copy Project` in the top left to create your own copy of the project. You can then start working right away. No local setup required. Depending on the size of the project, the free Overleaf version may not be sufficient.
 
 [![Overleaf](https://img.shields.io/badge/Open_in-Overleaf-47A141?style=for-the-badge&logo=overleaf)](https://www.overleaf.com/read/sgmwpkppjwvh#91c355)
 
-Alternativ kann das Projekt lokal erstellt werden, was für das Offline-Arbeiten empfohlen wird. Siehe Abschnitt [Lokale Einrichtung](#lokale-einrichtung).
+Or build locally, which is recommended for offline work. See [local setup](#local-setup) below.
 
-## Projektstruktur
+## Project Structure
 
 ```
-├── Thesis-Template.tex      # Haupteinstiegsdatei (lädt Konfiguration & Inhalte)
-├── makefile                 # Hilfsskript für den Build-Prozess 
+├── Thesis-Template.tex      # Main entry file (includes config and content)
+├── makefile                 # Convenience wrapper for build steps
 │
-├── config/                  # Konfigurationsdateien
-│   ├── packages.tex         # Paketimporte
-│   ├── settings.tex         # Einstellungen & Layout
-│   ├── abbreviations.tex    # Glossar-/Abkürzungsdefinitionen
-│   └── literature.bib       # BibLaTeX-Bibliografiedatei
+├── config/                  # Configuration files
+│   ├── packages.tex         # Package imports
+│   ├── settings.tex         # Settings and styling
+│   ├── abbreviations.tex    # Glossary/abbreviations definitions
+│   └── literature.bib       # BibLaTeX bibliography file
 │
-├── frontmatter/             # Modularer Vorspann
+├── frontmatter/             # Modular front matter
 │   ├── titlepage.tex
 │   ├── abstract.tex
 │   ├── acknowledgments.tex
 │   └── confidentiality.tex
 │
-├── chapters/                # Kapitel (Hauptinhalt)
+├── chapters/                # Main content chapters
 │   ├── 01_introduction.tex
 │   ├── 02_background.tex
 │   ├── ...
 │   └── 06_conclusion.tex
 │
-├── backmatter/              # Modularer Schlussteil
+├── backmatter/              # Modular back matter
 │   ├── appendix.tex
 │   └── declaration.tex
 │
-├── figures/                 # Bilder, Logos und andere Ressourcen
+├── figures/                 # Images, logos, and other assets
 │
-└── .vscode/                 # VS Code-Konfiguration für konsistentes Editieren
-    ├── extensions.json      # Empfohlene Erweiterungen für LaTeX-Entwicklung
-    └── settings.json        # Editor-Einstellungen (z. B. Formatierung, Linting)
+└── .vscode/                 # VS Code configuration for consistent editing
+    ├── extensions.json      # Recommended extensions for LaTeX development
+    └── settings.json        # Editor settings (e.g., formatting, linting)
 ```
 
-Neu hinzugefügte TeX-Dateien müssen in `Thesis-Template.tex` mit `\input{path/to/file.tex}` eingebunden werden.
+When adding new TeX files, include them in `Thesis-Template.tex` using `\input{path/to/file.tex}`.
 
-## Anwendungsbeispiele
+## Usage Examples
 
-- Die Beispielinhalte in `chapters/` zeigen die Einbindung und Referenzierung von Abbildungen, Tabellen, Algorithmen, Quellcode-Listings und weiteren gängigen Elementen.
-- Literaturangaben werden in `config/literature.bib` definiert.
-- Abkürzungen werden in `config/abbreviations.tex` definiert.
+- See the example content in `chapters/` for usage examples, including how to add and reference figures, tables, algorithms, code listings, and other common elements.
+- Define bibliographic entries in `config/literature.bib`.
+- Define abbreviations in `config/abbreviations.tex`.
 
-## Lokale Einrichtung
+## Local Setup
 
-### Voraussetzungen
+### Requirements
 
-Für die lokale Einrichtung wird Linux (Debian/Ubuntu) empfohlen. Alle benötigten Pakete können mit folgendem Befehl installiert werden:
+For the local setup, Linux (Debian/Ubuntu) is recommended. You can install all necessary packages with:
 
 ```
-sudo apt-get install -y make texlive texlive-latex-extra texlive-extra-utils texlive-science texlive-lang-german biber chktex
+sudo apt-get install -y make texlive texlive-latex-extra texlive-extra-utils texlive-science biber chktex
 ```
 
-Dieser Befehl installiert:
+This command installs:
 
-- TeX Live: LaTeX-Distribution
-- Biber: Literaturverwaltung mit BibLaTeX
-- make: Automatisiert den Build-Prozess
-- latexindent: Formatiert LaTeX-Quellcode ordentlich
-- chktex: Überprüft auf typografische Fehler und sonstige LaTeX-Probleme
+- TeX Live: LaTeX distribution
+- Biber: Bibliography handling with BibLaTeX
+- make: Automates the build process
+- latexindent: Formats LaTeX source code nicely
+- chktex: Checks for typographic and other LaTeX issues
 
-Als Editor wird [Visual Studio Code (VS Code)](https://code.visualstudio.com/) empfohlen, da alle notwendigen Erweiterungen und Einstellungen für Formatierung, Linting und Rechtschreibprüfung bereits im Ordner `.vscode` konfiguriert sind. Dies schließt die Konfiguration für die Erweiterung [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) und die deutsche Rechtschreibprüfung mit [LTeX](https://marketplace.visualstudio.com/items?itemName=valentjn.vscode-ltex) ein. Die Einstellungen definieren einen vollständigen Build-Prozess und automatisieren Formatierung sowie Linting.
+[Visual Studio Code (VS Code)](https://code.visualstudio.com/) is recommended as the editor, as all necessary extensions and settings for formatting, linting, and spell checking are already configured in the `.vscode` folder. This includes the configuration for the [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) extension and English spell checking with [LTeX](https://marketplace.visualstudio.com/items?itemName=valentjn.vscode-ltex). The settings define a complete build process and automate formatting as well as linting.
 
-### PDF erstellen
+### Build PDF
 
-Zuerst muss das Repository heruntergeladen oder geklont werden. Führe anschließend den folgenden Befehl im Hauptverzeichnis des Projekts aus, um das PDF zu erstellen:
+To build the final PDF, simply run:
 
 ```
 make
 ```
 
-Dadurch werden folgende Schritte ausgeführt:
+This will execute the following sequence:
 
 1. `pdflatex -synctex=1 -interaction=nonstopmode -file-line-error Thesis-Template.tex`
 2. `biber Thesis-Template`
@@ -104,8 +104,8 @@ Dadurch werden folgende Schritte ausgeführt:
 
 ## Contributing
 
-Dieses Repository ist ein persönliches Template. Beiträge (Fehlerberichte, Korrekturen, Vorschläge) sind über Issues oder Pull Requests willkommen.
+This repository is a personal template. Contributions (bug reports, small fixes, suggestions) are welcome via issues or pull requests.
 
 ## Disclaimer
 
-Dieses LaTeX-Template ist eine private Entwicklung und kein offizielles Template der Hochschule München. Es wird unter der MIT-Lizenz veröffentlicht. Das in diesem Repository enthaltene Logo der Hochschule München ist urheberrechtlich geschützt und Eigentum der Hochschule München. Es unterliegt nicht der MIT-Lizenz dieses Projekts. Alle Rechte am Logo (einschließlich Urheber-, Marken- und Nutzungsrechte) verbleiben ausschließlich bei der Hochschule München. Die Verwendung des Logos in wissenschaftlichen Arbeiten (z.B. Abschlussarbeiten) ist in der Regel gestattet, die Verantwortung für eine rechtmäßige Nutzung liegt jedoch bei den Anwender:innen selbst.
+This LaTeX template is a private development and not an official template of HM Hochschule München University of Applied Sciences. It is published under the MIT License. The HM Hochschule München University of Applied Sciences logo included in this repository is protected by copyright and is the property of the university. It is not covered by the MIT License of this project. All rights to the logo (including copyright, trademark, and usage rights) remain exclusively with HM Hochschule München University of Applied Sciences. Use of the logo in academic work (e.g., theses) is generally permitted, but users themselves are responsible for ensuring lawful usage.

@@ -1,12 +1,22 @@
 % Language
-\usepackage[ngerman]{babel}
+\usepackage[english]{babel}
 \usepackage{csquotes}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\definecolor{accentblue}{RGB}{196,215,235}
+\definecolor{accentdark}{RGB}{86,118,150}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
 
-% Make non-ASCII characters pastable in PDF
-\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
 
-% Easiest way to get outline fonts with T1 encoding
-\usepackage{lmodern}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
 
 % Control design of table of contents
 \usepackage{tocloft}
@@ -23,10 +33,19 @@
 
 % Images
 \usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{pdflscape}
 
 % Bibliography
-\usepackage[style=ieee,maxcitenames=2,mincitenames=1,backend=biber]{biblatex}
+\usepackage[
+  backend=biber,
+  style=apa,
+  sortcites=true
+]{biblatex}
 
+\DeclareLanguageMapping{english}{english-apa}
+
+\addbibresource{config/literature.bib}
 % Page margins
 \usepackage{anysize}
 
@@ -36,17 +55,11 @@
 % Remove headers and footers from empty pages
 \usepackage{emptypage}
 
-% Access to colors
-\usepackage{xcolor}
-
 % Glossaries, acronyms, and abbreviations
 \usepackage[nopostdot,nogroupskip,toc,acronym,nomain]{glossaries-extra}
 
 % Disable warnings
 \usepackage{silence}
-
-% Extension for tables
-\usepackage{tabularx}
 
 % Algorithms and pseudocode
 \usepackage{algorithm}
@@ -61,9 +74,6 @@
 % Mathematical alphabets
 \usepackage{amssymb}
 
-% Better tables
-\usepackage{booktabs}
-
 % Add line breaks to table cells
 \usepackage{makecell}
 
@@ -72,3 +82,9 @@
 
 % Appendix
 \usepackage{appendix}
+
+% Page Format
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{setspace}
