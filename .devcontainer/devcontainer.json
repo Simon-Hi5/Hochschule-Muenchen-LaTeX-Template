@@ -1,0 +1,13 @@
+{
+    "name": "HM LaTeX Thesis Template",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y make latexmk texlive texlive-latex-extra texlive-extra-utils texlive-science texlive-lang-german biber chktex",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "james-yu.latex-workshop",
+                "ltex-plus.vscode-ltex-plus"
+            ]
+        }
+    }
+}

@@ -1,10 +1,32 @@
 {
-    "editor.formatOnSave": true,
-    "editor.wordWrap": "on",
+    "[latex]": {
+        "editor.formatOnSave": true,
+        "editor.wordWrap": "on"
+    },
+    "[bibtex]": {
+        "editor.formatOnSave": true,
+        "editor.wordWrap": "on"
+    },
     "latex-workshop.formatting.latex": "latexindent",
+    "latex-workshop.formatting.latexindent.args": [
+        "-c",
+        "%DIR%/",
+        "%TMPFILE%",
+        "-y=defaultIndent: '%INDENT%'",
+        "-l=%WORKSPACE_FOLDER%/latexindent.yaml"
+    ],
     "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.linting.run": "onType",
     "latex-workshop.linting.chktex.enabled": true,
+    "latex-workshop.linting.chktex.exec.args": [
+        "-wall",
+        "-n1",
+        "-n22",
+        "-n24",
+        "-n30",
+        "-e16",
+        "-q"
+    ],
     "ltex.language": "de-DE",
     "ltex.enabled": [
         "bibtex",
@@ -12,39 +34,22 @@
     ],
     "latex-workshop.latex.recipes": [
         {
-            "name": "Build PDF (pdflatex -> biber -> makeglossaries -> pdflatex * 2)",
+            "name": "Build PDF (latexmk: pdflatex, biber, makeglossaries)",
             "tools": [
-                "pdflatex",
-                "biber",
-                "makeglossaries",
-                "pdflatex",
-                "pdflatex"
+                "latexmk"
             ]
         }
     ],
     "latex-workshop.latex.tools": [
         {
-            "name": "pdflatex",
-            "command": "pdflatex",
+            "name": "latexmk",
+            "command": "latexmk",
             "args": [
+                "-pdf",
                 "-synctex=1",
                 "-interaction=nonstopmode",
                 "-file-line-error",
-                "%DOCFILE%.tex"
-            ]
-        },
-        {
-            "name": "biber",
-            "command": "biber",
-            "args": [
-                "%DOCFILE%"
-            ]
-        },
-        {
-            "name": "makeglossaries",
-            "command": "makeglossaries",
-            "args": [
-                "%DOCFILE%"
+                "%DOC%"
             ]
         }
     ],
@@ -70,11 +75,18 @@
         "*.bbl",
         "*.bcf",
         "*.run.xml",
-        "*.synctex.gz",
         "*.gls",
         "*.alg",
         "*.glg",
         "*.acr",
-        "*.loa"
+        "*.loa",
+        "*.slo",
+        "*.sls",
+        "*.slg",
+        "*.glsdefs",
+        "*.tdo",
+        "*.fls",
+        "*.fdb_latexmk",
+        "*.xmpi"
     ]
 }
