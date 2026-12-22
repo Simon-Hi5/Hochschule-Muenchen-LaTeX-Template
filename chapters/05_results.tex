@@ -1,13 +1,101 @@
+% LTeX: language=de-DE
+\begin{german}
 \chapter{Ergebnisse}
 \label{chap:results}
 
-\section{Diagramme}
+\section{Diagramme mit Python}
 
-Dies ist ein Diagramm, das mit Python (Jupyter Notebook) erstellt wurde, um den Stil des Dokuments beizubehalten.
+\Cref{fig:execution-time} ist ein Diagramm, das mit Python im Jupyter Notebook \texttt{diagrams.ipynb} (Ordner \texttt{figures}) als PDF erstellt wurde, um den Stil des Dokuments beizubehalten.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{figures/execution-time.png}
-    \caption{Ausführungszeit nach Größe der Trace-Datei des Frameworks.}
+    \includegraphics[width=0.9\textwidth]{figures/execution-time-de.pdf}
+    \caption{Ausführungszeit nach Größe der Trace-Datei des Frameworks (Python).}
     \label{fig:execution-time}
 \end{figure}
+
+\section{Diagramme mit pgfplots}
+
+Alternativ können Diagramme mit \texttt{pgfplots} direkt in LaTeX aus einer CSV-Datei erstellt werden. Schriftarten und Zahlenformate passen dadurch automatisch zum Dokument, wie \cref{fig:execution-time-pgfplots} mit denselben Daten wie \cref{fig:execution-time} zeigt.
+
+\begin{figure}[htbp]
+    \centering
+    \pgfplotstableread[col sep=comma]{figures/execution-time.csv}\executiontimetable
+    \pgfplotstablesort[sort key=size]{\executiontimetable}{\executiontimetable}
+    \pgfplotstablecreatecol[linear regression={x=size,y=time}]{regression}{\executiontimetable}
+    \begin{tikzpicture}
+        \begin{axis}[
+                width=0.9\textwidth,
+                height=6cm,
+                ymin=0,
+                enlarge x limits=0.05,
+                tick pos=left,
+                xtick=data,
+                xticklabel style={/pgf/number format/1000 sep={}},
+                ymajorgrids,
+                xlabel={Dateigröße (\si{\mega\byte})},
+                ylabel={Ausführungszeit (\si{\second})},
+                legend style={draw=none, fill=none, at={(0.02,0.98)}, anchor=north west},
+                legend cell align=left,
+            ]
+            \addplot[ybar, bar width=100, draw=black, fill=white, area legend] table[x=size, y=time]{\executiontimetable};
+            \addlegendentry{Messwerte}
+            \addplot[no marks, dashed, thick, color=hmred] table[x=size, y=regression]{\executiontimetable};
+            \addlegendentry{Lineare Regression}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Ausführungszeit nach Größe der Trace-Datei des Frameworks (pgfplots).}
+    \label{fig:execution-time-pgfplots}
+\end{figure}
+\end{german}
+
+% LTeX: language=en-US
+\begin{english}
+\chapter{Results}
+\label{chap:results}
+
+\section{Graphs with Python}
+
+\Cref{fig:execution-time} is a graph which was created as a PDF using Python in the Jupyter Notebook \texttt{diagrams.ipynb} (folder \texttt{figures}) to match the style of the document.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/execution-time-en.pdf}
+    \caption{Execution time by trace file size of the framework (Python).}
+    \label{fig:execution-time}
+\end{figure}
+
+\section{Graphs with pgfplots}
+
+Alternatively, graphs can be created with \texttt{pgfplots} directly in LaTeX from a CSV file. Fonts and number formats then automatically match the document, as \cref{fig:execution-time-pgfplots} shows with the same data as \cref{fig:execution-time}.
+
+\begin{figure}[htbp]
+    \centering
+    \pgfplotstableread[col sep=comma]{figures/execution-time.csv}\executiontimetable
+    \pgfplotstablesort[sort key=size]{\executiontimetable}{\executiontimetable}
+    \pgfplotstablecreatecol[linear regression={x=size,y=time}]{regression}{\executiontimetable}
+    \begin{tikzpicture}
+        \begin{axis}[
+                width=0.9\textwidth,
+                height=6cm,
+                ymin=0,
+                enlarge x limits=0.05,
+                tick pos=left,
+                xtick=data,
+                xticklabel style={/pgf/number format/1000 sep={}},
+                ymajorgrids,
+                xlabel={File Size (\si{\mega\byte})},
+                ylabel={Execution Time (\si{\second})},
+                legend style={draw=none, fill=none, at={(0.02,0.98)}, anchor=north west},
+                legend cell align=left,
+            ]
+            \addplot[ybar, bar width=100, draw=black, fill=white, area legend] table[x=size, y=time]{\executiontimetable};
+            \addlegendentry{Measurements}
+            \addplot[no marks, dashed, thick, color=hmred] table[x=size, y=regression]{\executiontimetable};
+            \addlegendentry{Linear Regression}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Execution time by trace file size of the framework (pgfplots).}
+    \label{fig:execution-time-pgfplots}
+\end{figure}
+\end{english}

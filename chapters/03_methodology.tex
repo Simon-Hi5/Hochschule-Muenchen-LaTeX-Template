@@ -1,17 +1,91 @@
+% LTeX: language=de-DE
+\begin{german}
 \chapter{Methodik}
 \label{chap:methodology}
 
 \section{Abkürzungen}
 
-Man kann Abkürzungen definieren und wie folgt darauf verweisen: Die \gls{dsr}-Methodik wird häufig in der Forschung zu Informationssystemen verwendet. Der \gls{dsr}-Ansatz betont die Erstellung und Evaluierung von Artefakten zur Lösung identifizierter Probleme.
+Man kann Abkürzungen definieren und wie folgt darauf verweisen: \Gls{dsr} wird häufig in der Forschung zu Informationssystemen verwendet. Der \gls{dsr}-Ansatz betont die Erstellung und Evaluierung von Artefakten zur Lösung identifizierter Probleme. Beim ersten Verweis wird die Langform mit der Abkürzung in Klammern ausgegeben, danach nur noch die Abkürzung.
 
 \section{Abbildungen}
 
 \begin{figure}[htbp!]
     \centering
-    \includegraphics[width=0.9\textwidth]{figures/design-science-generic.png}
-    \caption[DSR-Ansatz mit Relevanz-, Rigorositäts- und Design-Zyklus.]{DSR-Ansatz mit Relevanz-, Rigorositäts- und Design-Zyklus. Adaptiert aus~\textcite{hevner2004design}.}
+    \includegraphics[width=0.9\textwidth]{figures/design-science-generic-de.pdf}
+    \caption[DSR-Ansatz mit Relevanz-, Rigor- und Design-Zyklus.]{DSR-Ansatz mit Relevanz-, Rigor- und Design-Zyklus. Adaptiert aus~\textcite{hevner2004design}.}
     \label{fig:design-science-generic}
 \end{figure}
 
-Man kann Abbildungen einfügen und wie folgt darauf verweisen: Abbildung~\ref{fig:design-science-generic} zeigt den \gls{dsr}-Ansatz mit Relevanz-, Rigorositäts- und Design-Zyklus.
+Man kann Abbildungen einfügen und wie folgt darauf verweisen: \cref{fig:design-science-generic} zeigt den \gls{dsr}-Ansatz mit Relevanz-, Rigor- und Design-Zyklus. Abbildungen sollten möglichst als Vektorgrafik (PDF) eingebunden werden, damit sie in jeder Vergrößerung scharf bleiben.
+
+\section{Teilabbildungen}
+
+Mehrere Abbildungen können mit \texttt{subfigure} nebeneinander angeordnet und einzeln referenziert werden:
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{example-image-a}
+        \caption{Erste Teilabbildung.}
+        \label{fig:subfigure-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{example-image-b}
+        \caption{Zweite Teilabbildung.}
+        \label{fig:subfigure-b}
+    \end{subfigure}
+    \caption{Beispiel für Teilabbildungen.}
+    \label{fig:subfigures}
+\end{figure}
+
+\Cref{fig:subfigures} besteht aus \cref{fig:subfigure-a,fig:subfigure-b}.
+\end{german}
+
+% LTeX: language=en-US
+\begin{english}
+\chapter{Methodology}
+\label{chap:methodology}
+
+\section{Abbreviations}
+
+You can define abbreviations and refer to them like this: The \gls{dsr} methodology is widely used in information systems research. The \gls{dsr} approach emphasizes the creation and evaluation of artifacts to solve identified problems. On first use, the long form is printed with the abbreviation in parentheses, afterwards only the abbreviation.
+
+\section{Figures}
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/design-science-generic-en.pdf}
+    \caption[DSR approach with relevance, rigor, and design cycle.]{DSR approach with relevance, rigor, and design cycle. Adapted from~\textcite{hevner2004design}.}
+    \label{fig:design-science-generic}
+\end{figure}
+
+You can include figures and refer to them like this: \cref{fig:design-science-generic} shows the \gls{dsr} approach with relevance, rigor, and design cycle. If possible, include figures as vector graphics (PDF) so that they remain sharp at any zoom level.
+
+\section{Subfigures}
+
+Multiple figures can be arranged side by side with \texttt{subfigure} and referenced individually:
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{example-image-a}
+        \caption{First subfigure.}
+        \label{fig:subfigure-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{example-image-b}
+        \caption{Second subfigure.}
+        \label{fig:subfigure-b}
+    \end{subfigure}
+    \caption{Example of subfigures.}
+    \label{fig:subfigures}
+\end{figure}
+
+\Cref{fig:subfigures} consists of \cref{fig:subfigure-a,fig:subfigure-b}.
+\end{english}

@@ -1,49 +1,54 @@
+% LTeX: enabled=false
+% The content of the title page is defined in config/metadata.tex
 \begin{titlepage}
-  \thispagestyle{empty}
 
-  \makebox[\textwidth]{
-    % Logo on the left:
-    % \includegraphics[height=1.5cm]{figures/logos/hm-logo.png}
-    \hfill
-    % Logo on the right:
-    \includegraphics[height=1.6cm]{figures/logos/hm-logo.png}
-  }
+    {\setlength{\parfillskip}{0pt}\noindent
+        \makebox[\textwidth]{%
+            % Logo on the left:
+            % \includegraphics[height=1.5cm]{figures/logos/hm-logo.png}%
+            \hfill
+            % Logo on the right:
+            \includegraphics[height=1.6cm]{figures/logos/hm-logo.png}%
+        }\par}
 
-  \vspace{2cm}
+    \vspace{2cm}
 
-  \begin{center}
-    {\LARGE \textbf{Titel der Arbeit} \\}
-    \vspace{0.5cm}
-    {\large Untertitel oder Titel der Arbeit in englischer Sprache}
+    \begin{center}
+        {\LARGE \textbf{\ThesisTitle} \\}
+        \vspace{0.5cm}
+        {\large \ThesisSubtitle}
 
-    \vspace{1.2cm}
-    {\large \textbf{Masterarbeit} \\}
-    \vspace{0.2cm}
-    zur Erlangung des akademischen Grades Master of Science (M.Sc.)
+        \vspace{1.2cm}
+        {\large \textbf{\ThesisTypeName} \\}
+        \ifdefempty{\ThesisDegree}{}{%
+            \vspace{0.2cm}
+            \DegreeIntroName{} \ThesisDegree
+        }
 
-    \vspace{1.2cm}
-    Vorgelegt an der \\
-    Hochschule München \\
-    Fakultät für Informatik und Mathematik
+        \vspace{1.2cm}
+        \SubmittedToName \\
+        \ThesisUniversity \\
+        \ThesisFaculty
 
-    \vspace{1.2cm}
-    Eingereicht von \\
-    Max Mustermann \\
-    Studiengang: Informatik\\
-    Matrikelnummer: 012345678
-  \end{center}
+        \vspace{1.2cm}
+        \SubmittedByName \\
+        \ThesisAuthor \\
+        \ProgramName: \ThesisProgram \\
+        \StudentIDName: \ThesisStudentID
+    \end{center}
 
-  \vfill
+    \vfill
 
-  \begingroup
-  \renewcommand{\arraystretch}{1.0}
-  \begin{tabular}{@{}ll@{}}
-    Erstprüfer:  & Prof. Dr. Markus Mustermann \\
-    Zweitprüfer: & Maria Mustermann            \\
-    Betreuer:    & Martin Mustermann           \\
-    Abgabedatum: & 01.01.2025                  \\
-  \end{tabular}
-  \endgroup
+    \begingroup
+    \renewcommand{\arraystretch}{1.0}
+    \begin{tabular}{@{}ll@{}}
+        \FirstExaminerName:                                       & \ThesisFirstExaminer                            \\
+        \ifdefempty{\ThesisSecondExaminer}{}{\SecondExaminerName: & \ThesisSecondExaminer \\}
+        \ifdefempty{\ThesisSupervisor}{}{\SupervisorName:         & \ThesisSupervisor     \\}
+        \SubmissionDateName:                                      & \ThesisSubmissionDate                           \\
+    \end{tabular}
+    \endgroup
 
 \end{titlepage}
-\addtocounter{page}{1}
+% The title page counts as page I, the following page is page II
+\setcounter{page}{2}

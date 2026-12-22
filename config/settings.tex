@@ -1,7 +1,72 @@
 % LTeX: enabled=false
 
-% Bibliography file
-\addbibresource{config/literature.bib}
+% -----------------------------------------------------------------------------
+% Language blocks
+% Content in the active language block is typeset, the other block is skipped.
+% \begin{german}/\end{german} and \begin{english}/\end{english} must each be on
+% a separate line.
+% -----------------------------------------------------------------------------
+\makeatletter
+% Like the original \ProcessComment of the comment package, but spaces and tabs
+% are ignored, so that the end of a skipped block may be indented
+\def\ProcessComment#1{%
+    \def\CurrentComment{#1}%
+    \begingroup
+    \let\do\makeinnocent\dospecials
+    \makeinnocent\^^L%
+    \catcode`\ =9\relax\catcode`\^^I=9\relax
+    \endlinechar`\^^M\relax\catcode`\^^M=12\relax\xComment}
+% Typeset the active block without an extra group, so definitions remain visible
+\newcommand{\ThesisActivateLanguageBlock}[1]{%
+    \expandafter\def\csname #1\endcsname{\endgroup}%
+    \expandafter\def\csname end#1\endcsname{\begingroup\def\@currenvir{#1}}%
+}
+\makeatother
+\ifgerman
+    \ThesisActivateLanguageBlock{german}
+    \excludecomment{english}
+\else
+    \ThesisActivateLanguageBlock{english}
+    \excludecomment{german}
+\fi
+
+% -----------------------------------------------------------------------------
+% PDF metadata
+% -----------------------------------------------------------------------------
+\hypersetup{
+    pdftitle={\ThesisTitle},
+    pdfauthor={\ThesisAuthor},
+    pdfsubject={\ThesisTypeName},
+    pdfkeywords={\ThesisKeywords},
+    pdflang={\langswitch{de-DE}{en-US}},
+}
+
+% -----------------------------------------------------------------------------
+% Colors
+% -----------------------------------------------------------------------------
+\definecolor{hmred}{HTML}{EE2A44}
+
+% -----------------------------------------------------------------------------
+% Page layout
+% -----------------------------------------------------------------------------
+
+% Margins (top and bottom include header and footer).
+% For printed two-sided theses, add a binding offset, e.g., bindingoffset=8mm.
+\geometry{
+    left=25mm,
+    right=25mm,
+    top=20mm,
+    bottom=20mm,
+    includeheadfoot,
+    headheight=15pt,
+    marginparwidth=20mm,
+    marginparsep=2.5mm,
+}
+
+% Line spacing
+\ifOneHalfSpacing
+    \onehalfspacing
+\fi
 
 % Do not stretch the page contents to the bottom
 \raggedbottom
@@ -19,9 +84,6 @@
 % Reduce page breaks in paragraphs
 \interlinepenalty=500
 
-% Margins (Left, Right, Top, Bottom)
-\marginsize{25mm}{25mm}{20mm}{20mm}
-
 % Chapter title formatting
 \titleformat{\chapter}
 {\Huge\bfseries}   % format
@@ -29,30 +91,70 @@
 {10pt}             % sep
 {}                 % before-code
 
-% Redefine command for vertical centering text in X column (tabularx)
+% Header and footer
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\thechapter\hspace{1.0em}\leftmark}
+\fancyhead[R]{}
+\fancyfoot[C]{\thepage}
+
+% -----------------------------------------------------------------------------
+% Bibliography
+% -----------------------------------------------------------------------------
+\addbibresource{config/literature.bib}
+
+% -----------------------------------------------------------------------------
+% Tables, numbers, and units
+% -----------------------------------------------------------------------------
+
+% Vertically centered text in X columns (tabularx)
 \renewcommand\tabularxcolumn[1]{m{#1}}
 
-% Include chapter number in algorithm numbering.
-\renewcommand{\thealgorithm}{\thechapter.\arabic{algorithm}}
+% Increase vertical padding for tables
+\renewcommand{\arraystretch}{1.5}
 
-% Add double colon after algorithm numbering.
+% Decimal separator and number formatting depending on the language
+\ifgerman
+    \sisetup{locale=DE}
+\else
+    \sisetup{locale=UK}
+\fi
+
+% Version of pgfplots features to use
+\pgfplotsset{compat=1.18}
+
+% -----------------------------------------------------------------------------
+% Algorithms
+% -----------------------------------------------------------------------------
+\floatname{algorithm}{\AlgorithmName}
+\renewcommand{\listalgorithmname}{\ListOfAlgorithmsName}
+
+% Colon after algorithm numbering
 \captionsetup[algorithm]{labelsep=colon}
 
-% Redefine title for list of code listings
-\renewcommand{\lstlistlistingname}{List of Code Listings}
+% Keywords for input and output of algorithms
+\algrenewcommand\algorithmicrequire{\AlgorithmInputName}
+\algrenewcommand\algorithmicensure{\AlgorithmOutputName}
 
-% Styling for code listings
-\definecolor{stringcolor}{cmyk}{0.8, 0.0, 0.8, 0.2}
-\definecolor{commentcolor}{cmyk}{0.0, 0.0, 0.0, 0.5}
-\definecolor{emphcolor}{cmyk}{1.0, 0.6, 0.0, 0.2}
-\definecolor{keywordcolor}{cmyk}{0.0, 0.5, 1.0, 0.2}
+% -----------------------------------------------------------------------------
+% Code listings
+% -----------------------------------------------------------------------------
+\renewcommand{\lstlistingname}{\ListingName}
+\renewcommand{\lstlistlistingname}{\ListOfListingsName}
 
-% Define a custom style for listings
+% Colors for code listings (RGB, as required for PDF/A with an sRGB output intent)
+\definecolor{stringcolor}{rgb}{0.16, 0.8, 0.16}
+\definecolor{commentcolor}{rgb}{0.5, 0.5, 0.5}
+\definecolor{emphcolor}{rgb}{0.0, 0.32, 0.8}
+\definecolor{keywordcolor}{rgb}{0.8, 0.4, 0.0}
+
+% Custom style for code listings (the language can be changed per listing,
+% e.g., \begin{lstlisting}[language=Java])
 \lstdefinestyle{custom_listing_style}{
 language=Python,
 basicstyle=\ttfamily\small,
 columns=fullflexible,
 keepspaces=true,
+upquote=true,
 frame=tb,
 rulecolor=\color{black},
 numbers=left,
@@ -64,64 +166,81 @@ stepnumber=1,
 breaklines=true,
 tabsize=4,
 belowcaptionskip=12pt,
-showstringspaces=false
+showstringspaces=false,
 morekeywords={self},
-sensitive=true,
-emph={},
-morestring=[b]",
-morecomment=[l]{//},
 keywordstyle=\color{keywordcolor},
 stringstyle=\color{stringcolor},
 commentstyle=\color{commentcolor},
 emphstyle=\color{emphcolor},
-escapeinside={(*@}{@*)}
+escapeinside={(*@}{@*)}, % chktex 9
+% Support for non-ASCII characters (listings does not support UTF-8)
+literate=
+    {ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+{Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+{ß}{{\ss}}1 {€}{{\texteuro}}1 {°}{{\textdegree}}1
+{é}{{\'e}}1 {è}{{\`e}}1 {á}{{\'a}}1 {à}{{\`a}}1
+{–}{{--}}1 {—}{{---}}1 {„}{{\quotedblbase}}1 {“}{{\textquotedblleft}}1,
 }
 \lstset{style=custom_listing_style}
 
-% Increase vertical padding for tables
-\renewcommand{\arraystretch}{1.5}
+% -----------------------------------------------------------------------------
+% Research questions
+% Usage: \begin{researchquestion}\label{rq:example} ... \end{researchquestion}
+% Reference with \cref{rq:example}, which prints, e.g., F1 or RQ1.
+% -----------------------------------------------------------------------------
+\newcounter{researchquestion}
+\renewcommand{\theresearchquestion}{\ResearchQuestionPrefix\textsubscript{\arabic{researchquestion}}}
+\renewcommand{\theHresearchquestion}{\arabic{researchquestion}}
+\newenvironment{researchquestion}
+{\par\refstepcounter{researchquestion}\noindent\textbf{\theresearchquestion:}\ \itshape\ignorespaces} % chktex 6
+{\par}
+\crefname{researchquestion}{\ResearchQuestionName}{\ResearchQuestionNamePlural}
+\crefformat{researchquestion}{#2#1#3}
+\Crefformat{researchquestion}{#2#1#3}
+\crefmultiformat{researchquestion}{#2#1#3}{\crefpairconjunction#2#1#3}{, #2#1#3}{\creflastconjunction#2#1#3}
+\Crefmultiformat{researchquestion}{#2#1#3}{\crefpairconjunction#2#1#3}{, #2#1#3}{\creflastconjunction#2#1#3}
 
-% Header and footer
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-\fancyhead[L]{\thechapter\hspace{1.0em}\leftmark}
-\fancyhead[R]{}
-\fancyfoot[C]{\thepage}
+% -----------------------------------------------------------------------------
+% Glossaries: abbreviations and symbols
+% -----------------------------------------------------------------------------
 
-% Adjust headheight for header
-\setlength{\headheight}{15pt}
-
-% Adjust algpseudocodex keywords
-\algrenewcommand\algorithmicrequire{Input:}
-\algrenewcommand\algorithmicensure{Output:}
-
-% Definition of custom glossary style for list of abbreviations
-\newglossarystyle{customglossarystyle}{
-  \setglossarystyle{long}
-
-  % Adjust list of abbreviations to full text width
-  \renewenvironment{theglossary}
-  {
-    \setlength{\tabcolsep}{2pt}%
-    \begin{longtable}[l]{@{}p{2.5cm}@{}p{\dimexpr\linewidth-2.5cm}@{}}
-      }
-      {
-    \end{longtable}
-  }
-
-  % Use dotfill with same style as in table of contents
-  \newcommand\Dotfill{\cftdotfill{\cftsecdotsep}}
-  \renewcommand{\cftchapleader}{\cftdotfill{\cftsecdotsep}}
-  \renewcommand{\glspostdescription}{\Dotfill}
-
-  % Adjust space between title and list of abbreviations
-  \setglossarypreamble[acronym]{\vspace{-0.5cm}}
-
-  % Bold font for abbreviations
-  \renewcommand{\glsnamefont}[1]{\textbf{##1}}
+% Common list style: full text width with dotted leaders like the table of contents
+\newglossarystyle{thesis-list}{%
+    \setglossarystyle{long}%
+    \renewenvironment{theglossary}%
+    {\setlength{\tabcolsep}{2pt}%
+        \begin{longtable}[l]{@{}p{2.5cm}@{}p{\dimexpr\linewidth-2.5cm}@{}}}%
+            {\end{longtable}}%
+    \renewcommand{\glspostdescription}{\cftdotfill{\cftsecdotsep}}%
 }
 
-% Set up glossaries, acronyms, and abbreviations
+% List of abbreviations with bold abbreviations
+\newglossarystyle{thesis-abbreviations}{%
+    \setglossarystyle{thesis-list}%
+    \renewcommand{\glsnamefont}[1]{\textbf{##1}}%
+}
+
+% List of symbols
+\newglossarystyle{thesis-symbols}{%
+    \setglossarystyle{thesis-list}%
+}
+
 \makeglossaries
 
-% Set abbreviation style for acronyms
+% Reduce space between title and list
+\setglossarypreamble[acronym]{\vspace{-0.5cm}}
+\setglossarypreamble[symbols]{\vspace{-0.5cm}}
+
+% Abbreviation style for acronyms (must be set before defining abbreviations)
 \setabbreviationstyle[acronym]{long-short}
+
+% -----------------------------------------------------------------------------
+% Helper for the front matter lists
+% -----------------------------------------------------------------------------
+
+% \ListWithTocEntry{<toc title>}{<list command>}: adds a list to the table of contents
+\newcommand{\ListWithTocEntry}[2]{%
+    \phantomsection
+    \addcontentsline{toc}{chapter}{#1}%
+    #2%
+}

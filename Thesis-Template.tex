@@ -1,8 +1,18 @@
-\documentclass[a4paper,12pt,oneside]{book}
+% Language, document options, and thesis metadata (edit config/metadata.tex)
+\input{config/metadata.tex}
+\input{config/language.tex}
+
+% Optional PDF/A-2b output (enable \PdfAtrue in config/metadata.tex)
+\ifPdfA
+  \DocumentMetadata{pdfstandard=a-2b}
+\fi
+
+\documentclass[a4paper,12pt,\ifTwoSided twoside\else oneside\fi]{book}
 
 \input{config/packages.tex}
 \input{config/settings.tex}
 \input{config/abbreviations.tex}
+\input{config/symbols.tex}
 
 \begin{document}
 
@@ -12,31 +22,64 @@
 \pagenumbering{Roman}
 
 \input{frontmatter/titlepage.tex}
-\input{frontmatter/confidentiality.tex}
-\input{frontmatter/abstract.tex}
-\input{frontmatter/acknowledgments.tex}
 
-\clearpage
+\ifShowConfidentiality
+    \input{frontmatter/confidentiality.tex}
+\fi
+
+% Abstract in the main language first, then optionally in the other language
+\ifgerman
+    \input{frontmatter/abstract-de.tex}
+    \ifShowSecondAbstract
+        \input{frontmatter/abstract-en.tex}
+    \fi
+\else
+    \input{frontmatter/abstract-en.tex}
+    \ifShowSecondAbstract
+        \input{frontmatter/abstract-de.tex}
+    \fi
+\fi
+
+\ifShowAcknowledgments
+    \input{frontmatter/acknowledgments.tex}
+\fi
+
+% \cleardoublepage starts a right-hand page in two-sided mode (same as \clearpage otherwise)
+\cleardoublepage
 \tableofcontents
 
-\clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{\listfigurename}
-\listoffigures
+\ifShowListOfFigures
+    \cleardoublepage
+    \ListWithTocEntry{\listfigurename}{\listoffigures}
+\fi
 
-% Combine List of Tables, Algorithms, and Code Listings into one page
-\clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{Tabellen-, Algorithmen- und Codeverzeichnis}
-\listoftables
-\vspace{-0.3cm}
+% Lists of tables, algorithms, and code listings share one page
+\cleardoublepage
 \begingroup
 \let\clearpage\relax
-\listofalgorithms
-\lstlistoflistings
+\let\cleardoublepage\relax
+\ifShowListOfTables
+    \ListWithTocEntry{\listtablename}{\listoftables}
+\fi
+\ifShowListOfAlgorithms
+    \ListWithTocEntry{\listalgorithmname}{\listofalgorithms}
+\fi
+\ifShowListOfListings
+    \ListWithTocEntry{\lstlistlistingname}{\lstlistoflistings}
+\fi
 \endgroup
 
-\printglossary[style=customglossarystyle,type=\acronymtype,title=Abkürzungsverzeichnis,toctitle=Abkürzungsverzeichnis]
+\ifShowAbbreviations
+    \printglossary[type=\acronymtype,style=thesis-abbreviations,title=\AbbreviationsName,toctitle=\AbbreviationsName]
+\fi
+
+\ifShowSymbols
+    \printglossary[type=symbols,style=thesis-symbols,title=\SymbolsName,toctitle=\SymbolsName]
+\fi
+
+\ifDraft
+    \listoftodos[\TodoListName]
+\fi
 
 \mainmatter
 \pagestyle{fancy}
@@ -48,12 +91,14 @@
 \input{chapters/05_results.tex}
 \input{chapters/06_conclusion.tex}
 
-\appendix
 \pagestyle{plain}
 
-\printbibliography[heading=bibintoc]
+\printbibliography[heading=bibintoc,title=\BibliographyName]
+
 \input{backmatter/declaration.tex}
-\addcontentsline{toc}{chapter}{Ehrenwörtliche Erklärung}
-\input{backmatter/appendix.tex}
+
+\ifShowAppendix
+    \input{backmatter/appendix.tex}
+\fi
 
 \end{document}
