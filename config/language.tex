@@ -1,0 +1,83 @@
+% LTeX: enabled=false
+% =============================================================================
+% Language handling and translated template strings.
+% The language is selected via \ThesisLanguage in config/metadata.tex.
+% =============================================================================
+
+% \ifgerman is true for German and false for English documents
+\newif\ifgerman
+\edef\ThesisLanguageSelected{\ThesisLanguage}
+\edef\ThesisLanguageGerman{german}
+\edef\ThesisLanguageEnglish{english}
+\ifx\ThesisLanguageSelected\ThesisLanguageGerman
+    \germantrue
+\else
+    \ifx\ThesisLanguageSelected\ThesisLanguageEnglish
+        \germanfalse
+    \else
+        \errmessage{Unknown \string\ThesisLanguage\space \ThesisLanguageSelected. Use german or english}
+    \fi
+\fi
+
+% \langswitch{<german text>}{<english text>}
+\newcommand{\langswitch}[2]{\ifgerman#1\else#2\fi}
+
+% Thesis type names: predefined types are translated, any other value is used as is
+\newcommand{\ThesisTypeName}{%
+    \ifcsname ThesisTypeName@\ThesisType\endcsname
+        \csname ThesisTypeName@\ThesisType\endcsname
+    \else
+        \ThesisType
+    \fi}
+\expandafter\def\csname ThesisTypeName@bachelor\endcsname{\langswitch{Bachelorarbeit}{Bachelor's Thesis}}
+\expandafter\def\csname ThesisTypeName@master\endcsname{\langswitch{Masterarbeit}{Master's Thesis}}
+\expandafter\def\csname ThesisTypeName@seminar\endcsname{\langswitch{Seminararbeit}{Seminar Paper}}
+
+% Thesis type names for use within a sentence (e.g., in the declaration)
+\newcommand{\ThesisTypeNameInText}{%
+    \ifcsname ThesisTypeNameInText@\ThesisType\endcsname
+        \csname ThesisTypeNameInText@\ThesisType\endcsname
+    \else
+        \ThesisType
+    \fi}
+\expandafter\def\csname ThesisTypeNameInText@bachelor\endcsname{\langswitch{Bachelorarbeit}{Bachelor's thesis}}
+\expandafter\def\csname ThesisTypeNameInText@master\endcsname{\langswitch{Masterarbeit}{Master's thesis}}
+\expandafter\def\csname ThesisTypeNameInText@seminar\endcsname{\langswitch{Seminararbeit}{seminar paper}}
+
+% Title page
+\newcommand{\DegreeIntroName}{\langswitch{zur Erlangung des akademischen Grades}{for the degree of}}
+\newcommand{\SubmittedToName}{\langswitch{Vorgelegt an der}{Submitted to}}
+\newcommand{\SubmittedByName}{\langswitch{Eingereicht von}{Submitted by}}
+\newcommand{\ProgramName}{\langswitch{Studiengang}{Program of Study}}
+\newcommand{\StudentIDName}{\langswitch{Matrikelnummer}{Student ID}}
+\newcommand{\FirstExaminerName}{\langswitch{Erstprüfer}{First Examiner}}
+\newcommand{\SecondExaminerName}{\langswitch{Zweitprüfer}{Second Examiner}}
+\newcommand{\SupervisorName}{\langswitch{Betreuer}{Supervisor}}
+\newcommand{\SubmissionDateName}{\langswitch{Abgabedatum}{Submission Date}}
+
+% Front matter and back matter headings
+\newcommand{\ConfidentialityName}{\langswitch{Sperrvermerk}{Confidentiality Clause}}
+\newcommand{\AcknowledgmentsName}{\langswitch{Danksagung}{Acknowledgments}}
+\newcommand{\AbbreviationsName}{\langswitch{Abkürzungsverzeichnis}{List of Abbreviations}}
+\newcommand{\SymbolsName}{\langswitch{Symbolverzeichnis}{List of Symbols}}
+\newcommand{\TodoListName}{\langswitch{Offene Punkte}{To-Do List}}
+\newcommand{\DeclarationName}{\langswitch{Ehrenwörtliche Erklärung}{Declaration of Authorship}}
+\newcommand{\AIDeclarationName}{\langswitch{Verwendung von KI-Werkzeugen}{Use of AI Tools}}
+\newcommand{\PlaceDateName}{\langswitch{Ort, Datum}{Place, Date}}
+\newcommand{\SignatureName}{\langswitch{Unterschrift}{Signature}}
+
+% Floats, lists, and references
+\newcommand{\AlgorithmName}{\langswitch{Algorithmus}{Algorithm}}
+\newcommand{\AlgorithmNamePlural}{\langswitch{Algorithmen}{Algorithms}}
+\newcommand{\ListOfAlgorithmsName}{\langswitch{Algorithmenverzeichnis}{List of Algorithms}}
+\newcommand{\ListingName}{Listing}
+\newcommand{\ListingNamePlural}{Listings}
+\newcommand{\ListOfListingsName}{\langswitch{Quellcodeverzeichnis}{List of Listings}}
+\newcommand{\BibliographyName}{\langswitch{Literaturverzeichnis}{Bibliography}}
+\newcommand{\AlgorithmInputName}{\langswitch{Eingabe:}{Input:}}
+\newcommand{\AlgorithmOutputName}{\langswitch{Ausgabe:}{Output:}}
+
+% Research questions: prefix (F1, F2, ... or RQ1, RQ2, ...) and reference names
+\newcommand{\ResearchQuestionPrefix}{\langswitch{F}{RQ}}
+\newcommand{\ResearchQuestionName}{\langswitch{Forschungsfrage}{Research question}}
+\newcommand{\ResearchQuestionNamePlural}{\langswitch{Forschungsfragen}{Research questions}}

@@ -1,8 +1,121 @@
 \begin{appendices}
 
-    \chapter{Anhang}
-    \label{appendix}
+    % LTeX: language=de-DE
 
-    \section{Zusätzliches Material}
+    \begin{german}
+    \chapter{Anhang}
+    \label{chap:appendix}
+
+    \section{Lange Tabellen}
+    \label{sec:appendix-long-table}
+
+    Tabellen, die über mehrere Seiten gehen, können mit \texttt{longtable} erstellt werden. Kopfzeilen werden auf jeder Seite wiederholt:
+
+    \begin{longtable}{@{}rrl@{}}
+        \caption{Messwerte der Ausführungszeit.}
+        \label{table:measurements}                                                                           \\
+        \toprule
+        \textbf{Dateigröße (\si{\mega\byte})} & \textbf{Ausführungszeit (\si{\second})} & \textbf{Bemerkung} \\
+        \midrule
+        \endfirsthead
+        \toprule
+        \textbf{Dateigröße (\si{\mega\byte})} & \textbf{Ausführungszeit (\si{\second})} & \textbf{Bemerkung} \\
+        \midrule
+        \endhead
+        \midrule
+        \multicolumn{3}{r}{\textit{Fortsetzung auf der nächsten Seite}}                                      \\
+        \endfoot
+        \bottomrule
+        \endlastfoot
+        \num{129}                             & \num{18}                                & Kleinste Datei     \\
+        \num{309}                             & \num{35}                                &                    \\
+        \num{548}                             & \num{61}                                &                    \\
+        \num{782}                             & \num{87}                                &                    \\
+        \num{1051}                            & \num{120}                               &                    \\
+        \num{1309}                            & \num{149}                               &                    \\
+        \num{1618}                            & \num{185}                               & Größte Datei       \\
+    \end{longtable}
+
+    \ifShowAIDeclaration
+        \section{Dokumentation der KI-Nutzung}
+        \label{sec:appendix-ai}
+
+        Relevante Eingaben (Prompts) in KI-Werkzeuge, die entscheidend zum Ergebnis der Arbeit beigetragen haben, werden mit Werkzeug, Version, Anbieter und Datum dokumentiert, sodass die Vorgehensweise nachvollziehbar ist:
+
+        \begin{description}
+            \item[Werkzeug] ChatGPT (GPT-4o, OpenAI)
+            \item[Datum] 15.11.2024
+            \item[Zweck] Ideenfindung für die Gliederung
+            \item[Prompt] \enquote{Erstelle einen Vorschlag für die Gliederung einer Masterarbeit in der Informatik zum Thema blockbasierte Dateiverarbeitung mit Hashing.}
+            \item[Verwendung] Der Vorschlag diente als Anregung. Die endgültige Gliederung wurde eigenständig erstellt.
+        \end{description}
+    \fi
+
+    \section{Externe PDF-Dokumente}
+    \label{sec:appendix-pdf}
+
+    Mit \texttt{\textbackslash includepdf} können externe PDF-Dokumente, wie z.\,B.\ Fragebögen oder Datenblätter, eingebunden werden. Die folgende Seite zeigt ein Beispieldokument.
+
+    \includepdf[pages=1,scale=0.8,frame,pagecommand={\thispagestyle{plain}}]{example-image-a4.pdf}
+    \end{german}
+
+    % LTeX: language=en-US
+
+    \begin{english}
+    \chapter{Appendix}
+    \label{chap:appendix}
+
+    \section{Long Tables}
+    \label{sec:appendix-long-table}
+
+    Tables spanning multiple pages can be created with \texttt{longtable}. Header rows are repeated on each page:
+
+    \begin{longtable}{@{}rrl@{}}
+        \caption{Execution time measurements.}
+        \label{table:measurements}                                                                      \\
+        \toprule
+        \textbf{File Size (\si{\mega\byte})} & \textbf{Execution Time (\si{\second})} & \textbf{Remark} \\
+        \midrule
+        \endfirsthead
+        \toprule
+        \textbf{File Size (\si{\mega\byte})} & \textbf{Execution Time (\si{\second})} & \textbf{Remark} \\
+        \midrule
+        \endhead
+        \midrule
+        \multicolumn{3}{r}{\textit{Continued on next page}}                                             \\
+        \endfoot
+        \bottomrule
+        \endlastfoot
+        \num{129}                            & \num{18}                               & Smallest file   \\
+        \num{309}                            & \num{35}                               &                 \\
+        \num{548}                            & \num{61}                               &                 \\
+        \num{782}                            & \num{87}                               &                 \\
+        \num{1051}                           & \num{120}                              &                 \\
+        \num{1309}                           & \num{149}                              &                 \\
+        \num{1618}                           & \num{185}                              & Largest file    \\
+    \end{longtable}
+
+    \ifShowAIDeclaration
+        \section{Documentation of AI Usage}
+        \label{sec:appendix-ai}
+
+        Relevant inputs (prompts) to AI tools that contributed significantly to the results of the thesis are documented with tool, version, provider, and date, so that the approach is comprehensible:
+
+        \begin{description}
+            \item[Tool] ChatGPT (GPT-4o, OpenAI)
+            \item[Date] 15.11.2024
+            \item[Purpose] Generating ideas for the outline
+            \item[Prompt] \enquote{Create a proposal for the outline of a master's thesis in computer science on chunk-based file processing with hashing.}
+            \item[Usage] The proposal served as inspiration. The final outline was created independently.
+        \end{description}
+    \fi
+
+    \section{External PDF Documents}
+    \label{sec:appendix-pdf}
+
+    With \texttt{\textbackslash includepdf}, external PDF documents, such as questionnaires or data sheets, can be included. The following page shows an example document.
+
+    \includepdf[pages=1,scale=0.8,frame,pagecommand={\thispagestyle{plain}}]{example-image-a4.pdf}
+    \end{english}
 
 \end{appendices}

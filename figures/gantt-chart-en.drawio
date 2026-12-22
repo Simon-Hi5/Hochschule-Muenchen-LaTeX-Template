@@ -129,7 +129,7 @@
                 <mxCell id="8QyNTkr40S4w6GNZJjwN-10" value="Thesis Writing" style="align=left;strokeColor=#CCCCCC;html=1;rounded=0;fontFamily=Latin Modern Roman;fontSize=12;" parent="1" vertex="1">
                     <mxGeometry x="95" y="200" width="170" height="20" as="geometry"/>
                 </mxCell>
-                <mxCell id="8QyNTkr40S4w6GNZJjwN-17" value="Evaluation and Refinment" style="align=left;strokeColor=#CCCCCC;html=1;rounded=0;fontFamily=Latin Modern Roman;fontSize=12;fillColor=#F5F5F5;" parent="1" vertex="1">
+                <mxCell id="8QyNTkr40S4w6GNZJjwN-17" value="Evaluation and Refinement" style="align=left;strokeColor=#CCCCCC;html=1;rounded=0;fontFamily=Latin Modern Roman;fontSize=12;fillColor=#F5F5F5;" parent="1" vertex="1">
                     <mxGeometry x="95" y="180" width="170" height="20" as="geometry"/>
                 </mxCell>
                 <mxCell id="15" value="Implement Solution" style="align=left;strokeColor=#CCCCCC;html=1;rounded=0;fontFamily=Latin Modern Roman;fontSize=12;" parent="1" vertex="1">

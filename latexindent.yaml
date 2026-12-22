@@ -1,0 +1,5 @@
+# latexindent settings (used by LaTeX Workshop in VS Code)
+# Do not indent the content of the language blocks
+noAdditionalIndent:
+  german: 1
+  english: 1

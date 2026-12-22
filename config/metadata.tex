@@ -1,0 +1,69 @@
+% LTeX: enabled=false
+% =============================================================================
+% Thesis configuration: language, document options, and metadata.
+% This is the central place to adapt the template to your thesis.
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% Language: german or english
+% Switches all template strings (headings, lists, title page, declaration, ...)
+% and selects the matching example content blocks (\begin{german}/\begin{english}).
+% -----------------------------------------------------------------------------
+\providecommand{\ThesisLanguage}{german}
+
+% -----------------------------------------------------------------------------
+% Document options: set to ...true or ...false
+% -----------------------------------------------------------------------------
+\newif\ifShowConfidentiality  \ShowConfidentialitytrue  % Confidentiality clause (Sperrvermerk)
+\newif\ifShowAcknowledgments  \ShowAcknowledgmentstrue  % Acknowledgments (Danksagung)
+\newif\ifShowSecondAbstract   \ShowSecondAbstracttrue   % Additional abstract in the other language
+\newif\ifShowListOfFigures    \ShowListOfFigurestrue    % List of figures
+\newif\ifShowListOfTables     \ShowListOfTablestrue     % List of tables
+\newif\ifShowListOfAlgorithms \ShowListOfAlgorithmstrue % List of algorithms
+\newif\ifShowListOfListings   \ShowListOfListingstrue   % List of code listings
+\newif\ifShowAbbreviations    \ShowAbbreviationstrue    % List of abbreviations
+\newif\ifShowSymbols          \ShowSymbolstrue          % List of symbols
+\newif\ifShowAIDeclaration    \ShowAIDeclarationtrue    % Declaration on the use of AI tools
+\newif\ifShowAppendix         \ShowAppendixtrue         % Appendix
+\newif\ifDraft                \Draftfalse               % Show to-do notes (todonotes) and list of to-dos
+\newif\ifTwoSided             \TwoSidedfalse            % Two-sided layout for printing (blank pages before chapters)
+\newif\ifOneHalfSpacing       \OneHalfSpacingfalse      % 1.5 line spacing
+\newif\ifPdfA                 \PdfAfalse                % Create a PDF/A-2b compliant file (long-term archiving)
+
+% -----------------------------------------------------------------------------
+% Thesis metadata (used on the title page, in the declaration, and as PDF metadata)
+% Simply replace the values with your own text in the language of your thesis.
+% The \langswitch{<german>}{<english>} defaults only exist to support both
+% languages in this template.
+% -----------------------------------------------------------------------------
+
+% Thesis type: bachelor, master, seminar, or any custom text (e.g., Projektarbeit)
+\newcommand{\ThesisType}{master}
+% Academic degree (leave empty for seminar papers)
+\newcommand{\ThesisDegree}{Master of Science (M.Sc.)}
+
+% Leave \ThesisSubtitle empty if the thesis has no subtitle
+\newcommand{\ThesisTitle}{\langswitch{Titel der Arbeit}{Title of the Thesis}}
+\newcommand{\ThesisSubtitle}{\langswitch{Untertitel oder Titel der Arbeit in englischer Sprache}{Subtitle of the Thesis}}
+\newcommand{\ThesisKeywords}{LaTeX, \langswitch{Abschlussarbeit}{Thesis}, Hochschule München}
+
+\newcommand{\ThesisAuthor}{Max Mustermann}
+\newcommand{\ThesisStudentID}{012345678}
+\newcommand{\ThesisProgram}{\langswitch{Informatik}{Computer Science}}
+
+\newcommand{\ThesisUniversity}{\langswitch{Hochschule München}{Hochschule München University of Applied Sciences}}
+\newcommand{\ThesisFaculty}{\langswitch{Fakultät für Informatik und Mathematik}{Department of Computer Science and Mathematics}}
+
+% Leave \ThesisSecondExaminer or \ThesisSupervisor empty to hide the line
+\newcommand{\ThesisFirstExaminer}{Prof.~Dr.~Markus Mustermann}
+\newcommand{\ThesisSecondExaminer}{Maria Mustermann}
+\newcommand{\ThesisSupervisor}{Martin Mustermann}
+
+\newcommand{\ThesisSubmissionDate}{01.01.2025}
+\newcommand{\ThesisCity}{\langswitch{München}{Munich}}
+
+% Image of your signature for the declarations (leave empty to sign by hand)
+\newcommand{\ThesisSignature}{figures/logos/signature.png}
+
+% Company for the confidentiality clause
+\newcommand{\ThesisCompany}{XYZ}

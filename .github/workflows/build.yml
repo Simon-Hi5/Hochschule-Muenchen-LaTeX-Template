@@ -1,0 +1,61 @@
+# Builds the German and English PDF on every push and pull request.
+# The PDFs are available as artifacts of the workflow run and are attached
+# to a GitHub release when a tag starting with "v" is pushed.
+name: Build PDF
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: german
+            jobname: Thesis-Template
+          - language: english
+            jobname: Thesis-Template-EN
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: Thesis-Template.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -jobname=${{ matrix.jobname }} -usepretex=\def\ThesisLanguage{${{ matrix.language }}}
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.jobname }}
+          path: ${{ matrix.jobname }}.pdf
+          if-no-files-found: error
+
+  release:
+    name: Create release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download PDFs
+        uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+
+      - name: Create release with PDFs
+        uses: softprops/action-gh-release@v3
+        with:
+          files: "*.pdf"

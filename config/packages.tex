@@ -1,74 +1,92 @@
-% Language
-\usepackage[ngerman]{babel}
+% LTeX: enabled=false
+
+% Fonts and font encoding (T1 makes non-ASCII characters copyable from the PDF)
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Better justification and fewer overfull lines
+\usepackage{microtype}
+
+% Language (the main language is selected in config/metadata.tex)
+\usepackage[english,ngerman,main=\ifgerman ngerman\else english\fi]{babel}
 \usepackage{csquotes}
 
-% Make non-ASCII characters pastable in PDF
-\usepackage[T1]{fontenc}
+% Page layout and margins
+\usepackage{geometry}
 
-% Easiest way to get outline fonts with T1 encoding
-\usepackage{lmodern}
+% Line spacing
+\usepackage{setspace}
 
 % Control design of table of contents
 \usepackage{tocloft}
 
-% Blank lines between paragraphs
+% Blank lines between paragraphs (must be loaded after tocloft)
 \usepackage[parfill]{parskip}
 
-% Hyperlinks
-\usepackage[hidelinks]{hyperref}
-
-% Extensions of hyperref
-\usepackage{bookmark}
-\usepackage{nameref}
-
-% Images
-\usepackage{graphicx}
-
-% Bibliography
-\usepackage[style=ieee,maxcitenames=2,mincitenames=1,backend=biber]{biblatex}
-
-% Page margins
-\usepackage{anysize}
+% Remove headers and footers from empty pages (two-sided layout)
+\usepackage{emptypage}
 
 % Chapter title formatting
 \usepackage{titlesec}
 
-% Remove headers and footers from empty pages
-\usepackage{emptypage}
+% Header and footer
+\usepackage{fancyhdr}
 
-% Access to colors
+% Colors
 \usepackage{xcolor}
 
-% Glossaries, acronyms, and abbreviations
-\usepackage[nopostdot,nogroupskip,toc,acronym,nomain]{glossaries-extra}
+% Images and including external PDF pages
+\usepackage{graphicx}
+\usepackage{pdfpages}
 
-% Disable warnings
-\usepackage{silence}
+% Diagrams (TikZ) and plots (pgfplots) drawn directly in LaTeX
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
 
-% Extension for tables
+% Mathematics
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amssymb}
+
+% Numbers and units
+\usepackage{siunitx}
+
+% Tables
 \usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{longtable}
 
-% Algorithms and pseudocode
-\usepackage{algorithm}
+% Captions and subfigures
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Algorithms and pseudocode (numbered within chapters)
+\usepackage[chapter]{algorithm}
 \usepackage[noEnd=true,italicComments=false,commentColor=black]{algpseudocodex}
 
 % Code listings
 \usepackage{listings}
 
-% Adjust captions
-\usepackage{caption}
+% Bibliography
+\usepackage[style=ieee,maxcitenames=2,mincitenames=1,backend=biber]{biblatex}
 
-% Mathematical alphabets
-\usepackage{amssymb}
+% Language blocks (\begin{german} ... \end{german}) for the example content
+\usepackage{comment}
 
-% Better tables
-\usepackage{booktabs}
-
-% Add line breaks to table cells
-\usepackage{makecell}
-
-% Header and footer
-\usepackage{fancyhdr}
+% To-do notes (only shown in draft mode, see config/metadata.tex)
+\usepackage[\ifDraft\else disable,\fi\ifgerman ngerman\else english\fi]{todonotes}
 
 % Appendix
 \usepackage{appendix}
+
+% Hyperlinks (loaded after most other packages)
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+% Clever references (\cref) with automatic names, e.g., "Abbildung 3.1"
+\usepackage[\ifgerman ngerman\else english\fi,capitalise,noabbrev,nameinlink]{cleveref}
+
+% Glossaries: abbreviations and symbols (loaded after hyperref)
+\usepackage[nopostdot,nogroupskip,toc,acronym,nomain,symbols]{glossaries-extra}
