@@ -84,8 +84,7 @@ Lösche beim Schreiben deiner Arbeit einfach den Block der Sprache, die du nicht
 ├── latexmkrc                # Build-Konfiguration für latexmk und Overleaf
 ├── makefile                 # Hilfsskript für den Build-Prozess
 ├── latexindent.yaml         # Formatierungseinstellungen für latexindent
-├── AGENTS.md                # Anweisungen für KI-Agenten (Copilot, Codex, ...)
-├── CLAUDE.md                # Verweis auf AGENTS.md für Claude Code
+├── AGENTS.md                # Anweisungen für KI-Agenten (Copilot, Claude Code, Codex, ...)
 │
 ├── config/                  # Konfigurationsdateien
 │   ├── metadata.tex         # Sprache, Optionen und Angaben zur Arbeit
@@ -201,7 +200,7 @@ Der Workflow `.github/workflows/build.yml` erstellt bei jedem Push und Pull Requ
 
 ## KI-Agenten
 
-Die Datei [`AGENTS.md`](AGENTS.md) beschreibt KI-Agenten wie GitHub Copilot, Codex, Cursor oder Gemini CLI den Aufbau des Projekts, den Build-Prozess, die Konventionen der Vorlage und Regeln für wissenschaftliches Arbeiten (z. B. keine erfundenen Quellen und die Kennzeichnung der KI-Nutzung). Die meisten Agenten lesen die Datei automatisch. [`CLAUDE.md`](CLAUDE.md) bindet sie für Claude Code ein. Bei der Verwendung von KI-Werkzeugen gelten die Vorgaben deiner Fakultät und deiner Prüfer:innen. Die Nutzung kann in der Erklärung angegeben werden (`\ShowAIDeclaration`).
+Die Datei [`AGENTS.md`](AGENTS.md) beschreibt KI-Agenten wie GitHub Copilot, Claude Code, Codex, Cursor oder Gemini CLI den Aufbau des Projekts, den Build-Prozess, die Konventionen der Vorlage und Regeln für wissenschaftliches Arbeiten (z. B. keine erfundenen Quellen und die Kennzeichnung der KI-Nutzung). Die Agenten lesen die Datei automatisch. Bei der Verwendung von KI-Werkzeugen gelten die Vorgaben deiner Fakultät und deiner Prüfer:innen. Die Nutzung kann in der Erklärung angegeben werden (`\ShowAIDeclaration`).
 
 ## Contributing
 

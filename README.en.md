@@ -84,8 +84,7 @@ When writing your thesis, simply delete the block of the language you don't need
 ├── latexmkrc                # Build configuration for latexmk and Overleaf
 ├── makefile                 # Convenience wrapper for build steps
 ├── latexindent.yaml         # Formatting settings for latexindent
-├── AGENTS.md                # Instructions for AI agents (Copilot, Codex, ...)
-├── CLAUDE.md                # Reference to AGENTS.md for Claude Code
+├── AGENTS.md                # Instructions for AI agents (Copilot, Claude Code, Codex, ...)
 │
 ├── config/                  # Configuration files
 │   ├── metadata.tex         # Language, options, and thesis information
@@ -201,7 +200,7 @@ The workflow `.github/workflows/build.yml` builds the German and English version
 
 ## AI Agents
 
-The file [`AGENTS.md`](AGENTS.md) describes the project structure, the build process, the conventions of the template, and rules for academic work (e.g., no invented sources and declaring the use of AI) to AI agents such as GitHub Copilot, Codex, Cursor, or Gemini CLI. Most agents read the file automatically. [`CLAUDE.md`](CLAUDE.md) includes it for Claude Code. When using AI tools, the requirements of your faculty and examiners apply. The usage can be stated in the declaration (`\ShowAIDeclaration`).
+The file [`AGENTS.md`](AGENTS.md) describes the project structure, the build process, the conventions of the template, and rules for academic work (e.g., no invented sources and declaring the use of AI) to AI agents such as GitHub Copilot, Claude Code, Codex, Cursor, or Gemini CLI. The agents read the file automatically. When using AI tools, the requirements of your faculty and examiners apply. The usage can be stated in the declaration (`\ShowAIDeclaration`).
 
 ## Contributing
 
