@@ -238,6 +238,19 @@ literate=
 \setabbreviationstyle[acronym]{long-short}
 
 % -----------------------------------------------------------------------------
+% Signature block (place, date, and signature) for declarations
+% -----------------------------------------------------------------------------
+\newcommand{\ThesisSignatureBlock}{%
+    \par\vspace{1.5cm}%
+    {\setlength{\parfillskip}{0pt}%
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}w{l}{5.5cm}cw{l}{5.5cm}@{}}
+            \ThesisCity, \ThesisSubmissionDate && \ifdefempty{\ThesisSignature}{\rule{0pt}{1.3cm}}{\includegraphics[height=1.3cm]{\ThesisSignature}} \\
+            \cmidrule(r){1-1}\cmidrule(l){3-3}
+            \PlaceDateName && \SignatureName
+        \end{tabular*}\par}%
+}
+
+% -----------------------------------------------------------------------------
 % Helper for the front matter lists
 % -----------------------------------------------------------------------------
 

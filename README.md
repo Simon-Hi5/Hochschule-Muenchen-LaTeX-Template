@@ -33,6 +33,7 @@ Alle Angaben zur Arbeit werden in `config/metadata.tex` festgelegt:
 
 - **Sprache:** `\providecommand{\ThesisLanguage}{german}` oder `{english}`.
 - **Art der Arbeit:** `bachelor`, `master`, `seminar` oder ein eigener Text (z. B. `Projektarbeit`).
+- **Unterschrift:** Ersetze `figures/logos/signature.png` durch ein Bild deiner Unterschrift oder lasse `\ThesisSignature` leer, um von Hand zu unterschreiben.
 - **Metadaten:** Titel, Untertitel, Autor:in, Matrikelnummer, Studiengang, Fakultät, Prüfer:innen, Betreuer:in, Abgabedatum, Ort und Firma (Sperrvermerk). Diese Angaben werden auf der Titelseite, in der Erklärung und als PDF-Metadaten verwendet. Leere Angaben für Zweitprüfer:in oder Betreuer:in werden auf der Titelseite ausgeblendet.
 - **Optionen:** Jede Option wird mit `...true` aktiviert und mit `...false` deaktiviert:
 
@@ -50,7 +51,13 @@ Alle Angaben zur Arbeit werden in `config/metadata.tex` festgelegt:
 | `\OneHalfSpacing` | 1,5-facher Zeilenabstand |
 | `\PdfA` | Erzeugt eine PDF/A-2b-Datei für die Langzeitarchivierung |
 
-Die Formulierungen des Sperrvermerks und der Erklärungen sind Beispiele. Prüfe, welche Vorgaben deine Fakultät, deine Prüfungsordnung und deine Prüfer:innen machen.
+### Vorgaben der Hochschule München
+
+- **Erklärung:** Der deutsche Text entspricht der Erklärung, die die [Fakultät für Informatik und Mathematik (FK07)](https://cs.hm.edu/studierende/abschlussarbeiten.de.html) für Abschlussarbeiten vorgibt (§ 16 Abs. 10 APO). Der englische Text entspricht der [englischen Erklärung der HM Business School (FK10)](https://mediapool.hm.edu/media/fk10/fk10_lokal/relaunch_3/studierende_7/masterarbeit_2/Masters_thesis_declaration.pdf).
+- **Sperrvermerk:** Der Text entspricht der aktuellen [Vorlage der HM Business School](https://mediapool.hm.edu/media/fk10/fk10_lokal/relaunch_3/studierende_7/bachelorarbeit_4/Sperrvermerk_Abschlussarbeit_2026_HMBS.pdf). Ein Sperrvermerk sollte vor Beginn der Arbeit mit Prüfer:in und Firma abgestimmt werden. Eine Veröffentlichung in der Bibliothek der HM ist nur mit Zustimmung der Firma möglich.
+- **KI-Werkzeuge:** Die Erklärung basiert auf der [Vorlage der Fakultät MUC.HEALTH](https://mediapool.hm.edu/media/muchealth/dokumente_fuer_ba_arbeit/Eigenstaendigkeitserklaerung_fuer_Abschlussarbeiten.pdf). Verwendete KI-Werkzeuge werden mit Version, Anbieter, Einsatzform und betroffenen Teilen in einer Tabelle angegeben, relevante Prompts im Anhang dokumentiert. An der FK07 muss die [KI-Nutzung vorher geklärt und offen gekennzeichnet werden](https://cs.hm.edu/aktuelles/newsdetail/news_detailseite_523904.de.html). Vertrauliche Informationen dürfen nicht in öffentliche KI-Dienste hochgeladen werden.
+
+Die Vorgaben unterscheiden sich je nach Fakultät, Prüfungsordnung und Prüfer:in. Prüfe daher, welche Vorgaben für deine Arbeit gelten.
 
 ## Sprachblöcke
 
@@ -113,7 +120,7 @@ Lösche beim Schreiben deiner Arbeit einfach den Block der Sprache, die du nicht
 └── .vscode/                 # VS Code-Konfiguration
     ├── extensions.json      # Empfohlene Erweiterungen
     ├── settings.json        # Editor-Einstellungen (Build, Formatierung, Linting)
-    └── ltex.dictionary.*.txt      # Wörterbücher für die Rechtschreibprüfung
+    └── ltex.dictionary.*.txt # Wörterbücher für die Rechtschreibprüfung
 ```
 
 Neu hinzugefügte TeX-Dateien müssen in `Thesis-Template.tex` mit `\input{path/to/file.tex}` eingebunden werden.
@@ -156,7 +163,7 @@ Dieser Befehl installiert:
 - latexindent: Formatiert LaTeX-Quellcode ordentlich
 - chktex: Überprüft auf typografische Fehler und sonstige LaTeX-Probleme
 
-**macOS:** Installiere [MacTeX](https://www.tug.org/mactex/) (z. B. mit `brew install --cask mactex-no-gui`). MacTeX enthält alle benötigten Programme.
+**macOS:** Installiere [MacTeX](https://www.tug.org/mactex/) (z. B. mit `brew install --cask mactex-no-gui`). MacTeX enthält alle benötigten Programme. `make` ist in den Xcode Command Line Tools enthalten (`xcode-select --install`).
 
 **Windows:** Installiere [TeX Live](https://www.tug.org/texlive/windows.html) (empfohlen, enthält Perl) oder [MiKTeX](https://miktex.org/) zusammen mit [Strawberry Perl](https://strawberryperl.com/). Da `make` unter Windows meist nicht verfügbar ist, kann das PDF direkt mit `latexmk` erstellt werden (siehe unten).
 

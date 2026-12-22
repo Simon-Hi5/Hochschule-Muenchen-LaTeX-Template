@@ -21,7 +21,7 @@
     \end{tabularx}
 \end{table}
 
-Man kann Tabellen erstellen und sie wie folgt referenzieren: \cref{table:review-criteria} zeigt die Ein- und Ausschlusskriterien für das Literatur-Review. Tabellen, die über mehrere Seiten gehen, werden in \cref{sec:appendix-long-table} gezeigt.
+Man kann Tabellen erstellen und sie wie folgt referenzieren: \cref{table:review-criteria} zeigt die Ein- und Ausschlusskriterien für das Literatur-Review.\ifShowAppendix{} Tabellen, die über mehrere Seiten gehen, werden in \cref{sec:appendix-long-table} gezeigt.\fi
 
 \section{Zitate}
 
@@ -55,7 +55,7 @@ Wörtliche Zitate werden mit \texttt{\textbackslash enquote} in typografisch kor
     \end{tabularx}
 \end{table}
 
-You can create tables and refer to them like this: \cref{table:review-criteria} shows the inclusion and exclusion criteria for the literature review. Tables spanning multiple pages are shown in \cref{sec:appendix-long-table}.
+You can create tables and refer to them like this: \cref{table:review-criteria} shows the inclusion and exclusion criteria for the literature review.\ifShowAppendix{} Tables spanning multiple pages are shown in \cref{sec:appendix-long-table}.\fi
 
 \section{Citations}
 

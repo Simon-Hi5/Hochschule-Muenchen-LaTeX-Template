@@ -33,6 +33,7 @@ All information about the thesis is set in `config/metadata.tex`:
 
 - **Language:** `\providecommand{\ThesisLanguage}{english}` or `{german}`.
 - **Thesis type:** `bachelor`, `master`, `seminar`, or any custom text (e.g., `Project Thesis`).
+- **Signature:** Replace `figures/logos/signature.png` with an image of your signature or leave `\ThesisSignature` empty to sign by hand.
 - **Metadata:** title, subtitle, author, student ID, program of study, faculty, examiners, supervisor, submission date, place, and company (confidentiality clause). This information is used on the title page, in the declaration, and as PDF metadata. If the second examiner or supervisor is left empty, the line is hidden on the title page.
 - **Options:** Each option is enabled with `...true` and disabled with `...false`:
 
@@ -50,7 +51,13 @@ All information about the thesis is set in `config/metadata.tex`:
 | `\OneHalfSpacing` | 1.5 line spacing |
 | `\PdfA` | Creates a PDF/A-2b file for long-term archiving |
 
-The wording of the confidentiality clause and the declarations are examples. Check the requirements of your faculty, your examination regulations, and your examiners.
+### Requirements of Hochschule München
+
+- **Declaration:** The German text corresponds to the declaration required for theses by the [Faculty of Computer Science and Mathematics (FK07)](https://cs.hm.edu/studierende/abschlussarbeiten.de.html) (§ 16 (10) APO). The English text corresponds to the [English declaration of HM Business School (FK10)](https://mediapool.hm.edu/media/fk10/fk10_lokal/relaunch_3/studierende_7/masterarbeit_2/Masters_thesis_declaration.pdf).
+- **Confidentiality clause:** The text corresponds to the current templates of HM Business School ([German](https://mediapool.hm.edu/media/fk10/fk10_lokal/relaunch_3/studierende_7/bachelorarbeit_4/Sperrvermerk_Abschlussarbeit_2026_HMBS.pdf), [English](https://mediapool.hm.edu/media/fk10/fk10_lokal/relaunch_3/studierende_7/masterarbeit_2/Masters_thesis_Confidential_clause.docx)). A confidentiality clause should be agreed with the examiner and the company before starting the thesis. A publication in the HM library is only possible with the consent of the company.
+- **AI tools:** The declaration is based on the [template of the Faculty MUC.HEALTH](https://mediapool.hm.edu/media/muchealth/dokumente_fuer_ba_arbeit/Eigenstaendigkeitserklaerung_fuer_Abschlussarbeiten.pdf) (German only, translated). AI tools used are listed with version, provider, type of use, and affected parts in a table, and relevant prompts are documented in the appendix. At FK07, the [use of AI must be clarified beforehand and openly declared](https://cs.hm.edu/aktuelles/newsdetail/news_detailseite_523904.de.html). Confidential information must not be uploaded to public AI services.
+
+The requirements differ depending on the faculty, the examination regulations, and the examiner. Therefore, check which requirements apply to your thesis.
 
 ## Language Blocks
 
@@ -113,7 +120,7 @@ When writing your thesis, simply delete the block of the language you don't need
 └── .vscode/                 # VS Code configuration
     ├── extensions.json      # Recommended extensions
     ├── settings.json        # Editor settings (build, formatting, linting)
-    └── ltex.dictionary.*.txt      # Dictionaries for spell checking
+    └── ltex.dictionary.*.txt # Dictionaries for spell checking
 ```
 
 When adding new TeX files, include them in `Thesis-Template.tex` using `\input{path/to/file.tex}`.
@@ -156,7 +163,7 @@ This command installs:
 - latexindent: Formats LaTeX source code nicely
 - chktex: Checks for typographic and other LaTeX issues
 
-**macOS:** Install [MacTeX](https://www.tug.org/mactex/) (e.g., with `brew install --cask mactex-no-gui`). MacTeX includes all required programs.
+**macOS:** Install [MacTeX](https://www.tug.org/mactex/) (e.g., with `brew install --cask mactex-no-gui`). MacTeX includes all required programs. `make` is part of the Xcode Command Line Tools (`xcode-select --install`).
 
 **Windows:** Install [TeX Live](https://www.tug.org/texlive/windows.html) (recommended, includes Perl) or [MiKTeX](https://miktex.org/) together with [Strawberry Perl](https://strawberryperl.com/). Since `make` is usually not available on Windows, the PDF can be built directly with `latexmk` (see below).
 

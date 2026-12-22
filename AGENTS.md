@@ -101,9 +101,11 @@ When helping a student write their thesis, academic integrity comes first:
 - Verify bibliographic data (authors, title, year, venue, DOI) against the original source before adding entries; mark unverified entries for the author.
 - Keep the author's own argumentation, voice, and language (`\ThesisLanguage`). Prefer suggestions and explanations over replacing large parts of the text.
 - Mark open issues with `\todo{...}` and remind the author to enable draft mode (`\Drafttrue`) to see them and to disable it before submission.
-- AI usage usually has to be declared: keep the table in `backmatter/declaration.tex` (`\ShowAIDeclarationtrue`) up to date with the tool, the purpose, and the affected parts. The rules of the faculty, examination regulations, and examiners take precedence.
+- AI usage has to be declared: keep the table in `backmatter/declaration.tex` (`\ShowAIDeclarationtrue`) up to date with the AI tool (version, provider), the type of use, the affected parts, and remarks. The rules of the faculty, examination regulations, and examiners take precedence.
 - Do not change personal data in `config/metadata.tex` (name, student ID, examiners, dates) unless asked.
-- Theses with a confidentiality clause (`\ShowConfidentialitytrue`) may contain confidential company information. Remind the author to check whether sharing it with AI services is permitted.
+- The use of AI must be clarified with the examiner beforehand and openly declared (FK07 guidance: https://cs.hm.edu/aktuelles/newsdetail/news_detailseite_523904.de.html). Document relevant prompts with tool, version, provider, and date in the appendix (`sec:appendix-ai`).
+- Confidential information and copyrighted material must not be uploaded to public AI services (FK07 guidance). Theses with a confidentiality clause (`\ShowConfidentialitytrue`) contain confidential company information: only work with such content if the author confirms that the AI service in use is permitted.
+- The wording of the declaration, the confidentiality clause, and the AI declaration is based on official HM templates (sources in the comments of `backmatter/declaration.tex` and `frontmatter/confidentiality.tex`). Do not rephrase it unless asked.
 - Before submission, check: no `??` in the PDF, no undefined citations, no remaining `\todo`, draft mode disabled, declaration complete and signed.
 
 ## Boundaries

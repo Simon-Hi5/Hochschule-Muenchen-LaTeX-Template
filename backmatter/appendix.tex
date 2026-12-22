@@ -4,7 +4,7 @@
 
     \begin{german}
     \chapter{Anhang}
-    \label{appendix}
+    \label{chap:appendix}
 
     \section{Lange Tabellen}
     \label{sec:appendix-long-table}
@@ -36,6 +36,21 @@
         \num{1618}                            & \num{185}                               & Größte Datei       \\
     \end{longtable}
 
+    \ifShowAIDeclaration
+        \section{Dokumentation der KI-Nutzung}
+        \label{sec:appendix-ai}
+
+        Relevante Eingaben (Prompts) in KI-Werkzeuge, die entscheidend zum Ergebnis der Arbeit beigetragen haben, werden mit Werkzeug, Version, Anbieter und Datum dokumentiert, sodass die Vorgehensweise nachvollziehbar ist:
+
+        \begin{description}
+            \item[Werkzeug] ChatGPT (GPT-4o, OpenAI)
+            \item[Datum] 15.11.2024
+            \item[Zweck] Ideenfindung für die Gliederung
+            \item[Prompt] \enquote{Erstelle einen Vorschlag für die Gliederung einer Masterarbeit in der Informatik zum Thema blockbasierte Dateiverarbeitung mit Hashing.}
+            \item[Verwendung] Der Vorschlag diente als Anregung. Die endgültige Gliederung wurde eigenständig erstellt.
+        \end{description}
+    \fi
+
     \section{Externe PDF-Dokumente}
     \label{sec:appendix-pdf}
 
@@ -48,7 +63,7 @@
 
     \begin{english}
     \chapter{Appendix}
-    \label{appendix}
+    \label{chap:appendix}
 
     \section{Long Tables}
     \label{sec:appendix-long-table}
@@ -79,6 +94,21 @@
         \num{1309}                           & \num{149}                              &                 \\
         \num{1618}                           & \num{185}                              & Largest file    \\
     \end{longtable}
+
+    \ifShowAIDeclaration
+        \section{Documentation of AI Usage}
+        \label{sec:appendix-ai}
+
+        Relevant inputs (prompts) to AI tools that contributed significantly to the results of the thesis are documented with tool, version, provider, and date, so that the approach is comprehensible:
+
+        \begin{description}
+            \item[Tool] ChatGPT (GPT-4o, OpenAI)
+            \item[Date] 15.11.2024
+            \item[Purpose] Generating ideas for the outline
+            \item[Prompt] \enquote{Create a proposal for the outline of a master's thesis in computer science on chunk-based file processing with hashing.}
+            \item[Usage] The proposal served as inspiration. The final outline was created independently.
+        \end{description}
+    \fi
 
     \section{External PDF Documents}
     \label{sec:appendix-pdf}
