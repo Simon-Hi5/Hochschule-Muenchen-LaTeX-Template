@@ -13,10 +13,11 @@ Eine einfach zu verwendende, modulare LaTeX-Vorlage für Seminar-, Bachelor- und
 - Deutsch oder Englisch: Alle Bezeichnungen (Titelseite, Verzeichnisse, Beschriftungen, Erklärung) wechseln mit einer einzigen Einstellung.
 - Zentrale Konfiguration: Titel, Autor:in, Prüfer:innen, Art der Arbeit und alle Optionen in einer Datei (`config/metadata.tex`).
 - Optionale Bestandteile per Schalter: Sperrvermerk, Danksagung, zweite Kurzfassung, Verzeichnisse, Erklärung zur Verwendung von KI-Werkzeugen, Anhang, Entwurfsnotizen, zweiseitiger Druck, 1,5-facher Zeilenabstand und PDF/A.
-- Beispiele für Abbildungen, Teilabbildungen, Tabellen (auch mehrseitig), Formeln, Algorithmen, Quellcode, Diagramme (Python und pgfplots), Abkürzungen, Symbole, Forschungsfragen, Zitate, Fußnoten, Zahlen und Einheiten sowie eingebundene PDF-Dokumente.
+- Beispiele für Abbildungen, Teilabbildungen, Tabellen (auch mehrseitig), Formeln, Algorithmen, Quellcode, Diagramme (Python und pgfplots), TikZ-Abbildungen, Abkürzungen, Symbole, Forschungsfragen, Zitate, Fußnoten, Zahlen und Einheiten sowie eingebundene PDF-Dokumente.
 - Literaturverwaltung mit BibLaTeX und Biber sowie automatische Verweise mit `\cref`.
 - Build mit `latexmk` (lokal, in Overleaf und in VS Code identisch) und ein Makefile.
 - VS Code-Konfiguration für PDF-Erstellung, Formatierung, Linting und Rechtschreibprüfung, ein Dev Container und ein GitHub Actions-Workflow.
+- Unterstützung für KI-Agenten (GitHub Copilot, Claude Code, Codex, ...) mit Projektanweisungen in `AGENTS.md`.
 
 ## Schnellstart
 
@@ -76,6 +77,8 @@ Lösche beim Schreiben deiner Arbeit einfach den Block der Sprache, die du nicht
 ├── latexmkrc                # Build-Konfiguration für latexmk und Overleaf
 ├── makefile                 # Hilfsskript für den Build-Prozess
 ├── latexindent.yaml         # Formatierungseinstellungen für latexindent
+├── AGENTS.md                # Anweisungen für KI-Agenten (Copilot, Codex, ...)
+├── CLAUDE.md                # Verweis auf AGENTS.md für Claude Code
 │
 ├── config/                  # Konfigurationsdateien
 │   ├── metadata.tex         # Sprache, Optionen und Angaben zur Arbeit
@@ -121,7 +124,7 @@ Neu hinzugefügte TeX-Dateien müssen in `Thesis-Template.tex` mit `\input{path/
 | --- | --- |
 | Gliederung, Forschungsfragen, Verweise (`\cref`), Fußnoten, Notizen (`\todo`) | `chapters/01_introduction.tex` |
 | Tabellen, Zitate (`\autocite`, `\textcite`, wörtliche Zitate mit Seitenangabe) | `chapters/02_related-work.tex` |
-| Abkürzungen, Abbildungen, Teilabbildungen | `chapters/03_methodology.tex` |
+| Abkürzungen, Abbildungen, Teilabbildungen, Abbildungen mit TikZ | `chapters/03_methodology.tex` |
 | Formeln, Symbole, Zahlen und Einheiten (`siunitx`), Algorithmen, Listen, Quellcode | `chapters/04_implementation.tex` |
 | Diagramme mit Python und mit `pgfplots` | `chapters/05_results.tex` |
 | Gantt-Diagramm mit draw.io | `chapters/06_conclusion.tex` |
@@ -130,7 +133,7 @@ Neu hinzugefügte TeX-Dateien müssen in `Thesis-Template.tex` mit `\input{path/
 - Literaturangaben werden in `config/literature.bib` definiert.
 - Abkürzungen werden in `config/abbreviations.tex` definiert und mit `\gls{...}` verwendet.
 - Symbole werden in `config/symbols.tex` definiert und mit `\gls{...}` verwendet.
-- Abbildungen sollten als PDF (Vektorgrafik) eingebunden werden. Die draw.io-Dateien in `figures/` können mit [draw.io](https://www.drawio.com/) bearbeitet und als PDF exportiert werden. Das Jupyter Notebook `figures/diagrams.ipynb` erstellt die Python-Diagramme (Abhängigkeiten: `pip install -r figures/requirements.txt`).
+- Abbildungen sollten als PDF (Vektorgrafik) eingebunden oder mit TikZ bzw. pgfplots direkt in LaTeX gezeichnet werden. Die draw.io-Dateien in `figures/` können mit [draw.io](https://www.drawio.com/) bearbeitet und als PDF exportiert werden. Das Jupyter Notebook `figures/diagrams.ipynb` erstellt die Python-Diagramme (Abhängigkeiten: `pip install -r figures/requirements.txt`).
 
 ## Lokale Einrichtung
 
@@ -188,6 +191,10 @@ Ohne `make` (z. B. unter Windows) kann das PDF direkt mit `latexmk -pdf Thesis-T
 ### GitHub Actions
 
 Der Workflow `.github/workflows/build.yml` erstellt bei jedem Push und Pull Request die deutsche und die englische Version und stellt die PDFs als Artefakte bereit. Beim Push eines Tags (z. B. `v1.0`) werden die PDFs zusätzlich an ein GitHub-Release angehängt.
+
+## KI-Agenten
+
+Die Datei [`AGENTS.md`](AGENTS.md) beschreibt KI-Agenten wie GitHub Copilot, Codex, Cursor oder Gemini CLI den Aufbau des Projekts, den Build-Prozess, die Konventionen der Vorlage und Regeln für wissenschaftliches Arbeiten (z. B. keine erfundenen Quellen und die Kennzeichnung der KI-Nutzung). Die meisten Agenten lesen die Datei automatisch. [`CLAUDE.md`](CLAUDE.md) bindet sie für Claude Code ein. Bei der Verwendung von KI-Werkzeugen gelten die Vorgaben deiner Fakultät und deiner Prüfer:innen. Die Nutzung kann in der Erklärung angegeben werden (`\ShowAIDeclaration`).
 
 ## Contributing
 

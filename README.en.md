@@ -13,10 +13,11 @@ An easy-to-use, modular LaTeX template for seminar papers, bachelor and master t
 - English or German: All template strings (title page, lists, captions, declaration) switch with a single setting.
 - Central configuration: title, author, examiners, thesis type, and all options in one file (`config/metadata.tex`).
 - Optional parts via switches: confidentiality clause, acknowledgments, second abstract, lists, declaration on the use of AI tools, appendix, draft notes, two-sided printing, 1.5 line spacing, and PDF/A.
-- Examples for figures, subfigures, tables (including multi-page tables), equations, algorithms, code listings, graphs (Python and pgfplots), abbreviations, symbols, research questions, citations, footnotes, numbers and units, and included PDF documents.
+- Examples for figures, subfigures, tables (including multi-page tables), equations, algorithms, code listings, graphs (Python and pgfplots), TikZ figures, abbreviations, symbols, research questions, citations, footnotes, numbers and units, and included PDF documents.
 - Bibliography support with BibLaTeX and Biber as well as automatic references with `\cref`.
 - Build with `latexmk` (identical locally, on Overleaf, and in VS Code) and a Makefile.
 - VS Code configuration for building the PDF, formatting, linting, and spell checking, a dev container, and a GitHub Actions workflow.
+- Support for AI agents (GitHub Copilot, Claude Code, Codex, ...) with project instructions in `AGENTS.md`.
 
 ## Quick Start
 
@@ -76,6 +77,8 @@ When writing your thesis, simply delete the block of the language you don't need
 ├── latexmkrc                # Build configuration for latexmk and Overleaf
 ├── makefile                 # Convenience wrapper for build steps
 ├── latexindent.yaml         # Formatting settings for latexindent
+├── AGENTS.md                # Instructions for AI agents (Copilot, Codex, ...)
+├── CLAUDE.md                # Reference to AGENTS.md for Claude Code
 │
 ├── config/                  # Configuration files
 │   ├── metadata.tex         # Language, options, and thesis information
@@ -121,7 +124,7 @@ When adding new TeX files, include them in `Thesis-Template.tex` using `\input{p
 | --- | --- |
 | Structure, research questions, references (`\cref`), footnotes, notes (`\todo`) | `chapters/01_introduction.tex` |
 | Tables, citations (`\autocite`, `\textcite`, direct quotations with page numbers) | `chapters/02_related-work.tex` |
-| Abbreviations, figures, subfigures | `chapters/03_methodology.tex` |
+| Abbreviations, figures, subfigures, figures with TikZ | `chapters/03_methodology.tex` |
 | Equations, symbols, numbers and units (`siunitx`), algorithms, lists, code listings | `chapters/04_implementation.tex` |
 | Graphs with Python and with `pgfplots` | `chapters/05_results.tex` |
 | Gantt chart with draw.io | `chapters/06_conclusion.tex` |
@@ -130,7 +133,7 @@ When adding new TeX files, include them in `Thesis-Template.tex` using `\input{p
 - Define bibliographic entries in `config/literature.bib`.
 - Define abbreviations in `config/abbreviations.tex` and use them with `\gls{...}`.
 - Define symbols in `config/symbols.tex` and use them with `\gls{...}`.
-- Include figures as PDF (vector graphics). The draw.io files in `figures/` can be edited with [draw.io](https://www.drawio.com/) and exported as PDF. The Jupyter Notebook `figures/diagrams.ipynb` creates the Python graphs (dependencies: `pip install -r figures/requirements.txt`).
+- Include figures as PDF (vector graphics) or draw them directly in LaTeX with TikZ or pgfplots. The draw.io files in `figures/` can be edited with [draw.io](https://www.drawio.com/) and exported as PDF. The Jupyter Notebook `figures/diagrams.ipynb` creates the Python graphs (dependencies: `pip install -r figures/requirements.txt`).
 
 ## Local Setup
 
@@ -188,6 +191,10 @@ Without `make` (e.g., on Windows), the PDF can be built directly with `latexmk -
 ### GitHub Actions
 
 The workflow `.github/workflows/build.yml` builds the German and English versions on every push and pull request and provides the PDFs as artifacts. When a tag (e.g., `v1.0`) is pushed, the PDFs are also attached to a GitHub release.
+
+## AI Agents
+
+The file [`AGENTS.md`](AGENTS.md) describes the project structure, the build process, the conventions of the template, and rules for academic work (e.g., no invented sources and declaring the use of AI) to AI agents such as GitHub Copilot, Codex, Cursor, or Gemini CLI. Most agents read the file automatically. [`CLAUDE.md`](CLAUDE.md) includes it for Claude Code. When using AI tools, the requirements of your faculty and examiners apply. The usage can be stated in the declaration (`\ShowAIDeclaration`).
 
 ## Contributing
 

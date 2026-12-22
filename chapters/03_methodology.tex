@@ -42,6 +42,34 @@ Mehrere Abbildungen können mit \texttt{subfigure} nebeneinander angeordnet und 
 \end{figure}
 
 \Cref{fig:subfigures} besteht aus \cref{fig:subfigure-a,fig:subfigure-b}.
+
+\section{Abbildungen mit TikZ}
+
+Mit TikZ können Abbildungen wie Ablaufdiagramme direkt in LaTeX gezeichnet werden. Schriftarten und Farben passen dadurch automatisch zum Dokument und die Abbildung bleibt als Text editierbar. \Cref{fig:tikz-flowchart} zeigt den Ablauf von \cref{algo:filehash}:
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=8mm and 15mm,
+        process/.style={draw, rounded corners, fill=hmred!10, text width=34mm, minimum height=9mm, align=center},
+        decision/.style={draw, diamond, aspect=2.5, fill=white, inner sep=2pt, align=center},
+        arrow/.style={-{Stealth}, thick},
+        ]
+        \node[process] (open) {Datei öffnen};
+        \node[process, below=of open] (read) {Block lesen};
+        \node[decision, below=of read] (check) {Block leer?};
+        \node[process, right=of check] (update) {Digest\\aktualisieren};
+        \node[process, below=of check] (finalize) {Digest finalisieren};
+
+        \draw[arrow] (open) -- (read);
+        \draw[arrow] (read) -- (check);
+        \draw[arrow] (check) -- node[above] {nein} (update);
+        \draw[arrow] (update) |- (read);
+        \draw[arrow] (check) -- node[right] {ja} (finalize);
+    \end{tikzpicture}
+    \caption{Ablaufdiagramm der blockbasierten Dateiverarbeitung (TikZ).}
+    \label{fig:tikz-flowchart}
+\end{figure}
 \end{german}
 
 % LTeX: language=en-US
@@ -88,4 +116,32 @@ Multiple figures can be arranged side by side with \texttt{subfigure} and refere
 \end{figure}
 
 \Cref{fig:subfigures} consists of \cref{fig:subfigure-a,fig:subfigure-b}.
+
+\section{Figures with TikZ}
+
+With TikZ, figures such as flowcharts can be drawn directly in LaTeX. Fonts and colors then automatically match the document, and the figure remains editable as text. \Cref{fig:tikz-flowchart} shows the flow of \cref{algo:filehash}:
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=8mm and 15mm,
+        process/.style={draw, rounded corners, fill=hmred!10, text width=34mm, minimum height=9mm, align=center},
+        decision/.style={draw, diamond, aspect=2.5, fill=white, inner sep=2pt, align=center},
+        arrow/.style={-{Stealth}, thick},
+        ]
+        \node[process] (open) {Open file};
+        \node[process, below=of open] (read) {Read chunk};
+        \node[decision, below=of read] (check) {Chunk empty?};
+        \node[process, right=of check] (update) {Update\\digest};
+        \node[process, below=of check] (finalize) {Finalize digest};
+
+        \draw[arrow] (open) -- (read);
+        \draw[arrow] (read) -- (check);
+        \draw[arrow] (check) -- node[above] {no} (update);
+        \draw[arrow] (update) |- (read);
+        \draw[arrow] (check) -- node[right] {yes} (finalize);
+    \end{tikzpicture}
+    \caption{Flowchart of the chunk-based file processing (TikZ).}
+    \label{fig:tikz-flowchart}
+\end{figure}
 \end{english}
