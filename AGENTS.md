@@ -88,7 +88,7 @@ After every change:
 - **Research questions:** `\begin{researchquestion}\label{rq:...} ... \end{researchquestion}`.
 - **New chapters:** create `chapters/NN_name.tex` and add `\input{chapters/NN_name.tex}` to `Thesis-Template.tex`.
 - **Options:** new optional parts get a `\newif` switch in `config/metadata.tex`, used in `Thesis-Template.tex`, and documented in both READMEs.
-- **Packages:** add to `config/packages.tex` with a short comment. Keep the order: `tocloft` before `parskip`; `hyperref`, `bookmark`, `cleveref`, and `glossaries-extra` at the end in this order.
+- **Packages:** add to `config/packages.tex` with a short comment. Never put conditionals (`\ifgerman`, `\ifDraft`, ...) into package or class option lists; recent versions (e.g., babel) read the options unexpanded. Use `\PassOptionsToPackage` inside the conditional instead. Keep the order: `tocloft` before `parskip`; `hyperref`, `bookmark`, `cleveref`, and `glossaries-extra` at the end in this order.
 - **Colors:** define colors in RGB (`\definecolor{name}{RGB}{...}` or `HTML`). CMYK colors break PDF/A compliance (`\PdfAtrue`).
 - **Formatting:** 4 spaces indentation as produced by `latexindent -l=latexindent.yaml`. chktex warnings 1 and 24 are disabled; fix all other warnings or suppress a false positive with a `% chktex <number>` comment at the end of the line.
 - **Documentation:** update `README.md` and `README.en.md` together when user-facing behavior changes.

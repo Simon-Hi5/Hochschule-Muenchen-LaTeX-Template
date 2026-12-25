@@ -3,11 +3,20 @@
 \input{config/language.tex}
 
 % Optional PDF/A-2b output (enable \PdfAtrue in config/metadata.tex)
+% With LaTeX 2025 or newer, \DocumentMetadata loads the new tagging code, which
+% causes harmless warnings from tocloft and biblatex.
 \ifPdfA
-  \DocumentMetadata{pdfstandard=a-2b}
+  \DocumentMetadata{pdfversion=1.7, pdfstandard=a-2b}
 \fi
 
-\documentclass[a4paper,12pt,\ifTwoSided twoside\else oneside\fi]{book}
+% One-sided or two-sided layout (set \TwoSided in config/metadata.tex)
+\ifTwoSided
+    \PassOptionsToClass{twoside}{book}
+\else
+    \PassOptionsToClass{oneside}{book}
+\fi
+
+\documentclass[a4paper,12pt]{book}
 
 \input{config/packages.tex}
 \input{config/settings.tex}
