@@ -200,7 +200,7 @@ Der Workflow `.github/workflows/build.yml` erstellt bei jedem Push und Pull Requ
 
 ## KI-Agenten
 
-Die Datei [`AGENTS.md`](AGENTS.md) beschreibt KI-Agenten wie GitHub Copilot, Claude Code, Codex, Cursor oder Gemini CLI den Aufbau des Projekts, den Build-Prozess, die Konventionen der Vorlage und Regeln für wissenschaftliches Arbeiten (z. B. keine erfundenen Quellen und die Kennzeichnung der KI-Nutzung). Die Agenten lesen die Datei automatisch. Bei der Verwendung von KI-Werkzeugen gelten die Vorgaben deiner Fakultät und deiner Prüfer:innen. Die Nutzung kann in der Erklärung angegeben werden (`\ShowAIDeclaration`).
+Die Datei [`AGENTS.md`](AGENTS.md) beschreibt KI-Agenten wie GitHub Copilot, Claude Code, Codex, Cursor oder Gemini CLI den Aufbau des Projekts und den Build-Prozess. Die Agenten lesen die Datei automatisch. Bei der Verwendung von KI-Werkzeugen gelten die Vorgaben deiner Fakultät und deiner Prüfer:innen. Die Nutzung kann in der Erklärung angegeben werden (`\ShowAIDeclaration`).
 
 ## Contributing
 
