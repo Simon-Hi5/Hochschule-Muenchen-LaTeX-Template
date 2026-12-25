@@ -21,9 +21,9 @@ An easy-to-use, modular LaTeX template for seminar papers, bachelor and master t
 
 ## Quick Start
 
-Open the project in [Overleaf](https://www.overleaf.com/read/sgmwpkppjwvh#91c355). Make sure to log in or create a free Overleaf account first, as you won't be able to copy the project otherwise. Click on `Menu → Copy Project` in the top left to create your own copy of the project. Set the language to English in `config/metadata.tex` (see [Configuration](#configuration)). You can then start working right away. No local setup required. Depending on the size of the project, the free Overleaf version may not be sufficient.
+Open the project in [Overleaf](https://www.overleaf.com/project/68fe26d2f875c97169809863/share#e8f66fcfe1978849d845a53c1674388620860d4b9d09f582). Make sure to log in or create a free Overleaf account first, as you won't be able to copy the project otherwise. Click on `File → Make a copy` in the top left to create your own copy of the project. Set the language to English in `config/metadata.tex` (see [Configuration](#configuration)). You can then start working right away. No local setup required. Depending on the size of the project, the free Overleaf version may not be sufficient.
 
-[![Overleaf](https://img.shields.io/badge/Open_in-Overleaf-47A141?style=for-the-badge&logo=overleaf)](https://www.overleaf.com/read/sgmwpkppjwvh#91c355)
+[![Overleaf](https://img.shields.io/badge/Open_in-Overleaf-47A141?style=for-the-badge&logo=overleaf)](https://www.overleaf.com/project/68fe26d2f875c97169809863/share#e8f66fcfe1978849d845a53c1674388620860d4b9d09f582)
 
 Or build locally, which is recommended for offline work. See [local setup](#local-setup) below.
 
