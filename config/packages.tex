@@ -1,5 +1,19 @@
 % LTeX: enabled=false
 
+% Note: Do not use conditionals such as \ifgerman within package options, as
+% recent package versions read the options unexpanded. Pass language-dependent
+% options with \PassOptionsToPackage instead.
+\ifgerman
+    \PassOptionsToPackage{ngerman}{todonotes}
+    \PassOptionsToPackage{ngerman}{cleveref}
+\else
+    \PassOptionsToPackage{english}{todonotes}
+    \PassOptionsToPackage{english}{cleveref}
+\fi
+\ifDraft\else
+    \PassOptionsToPackage{disable}{todonotes}
+\fi
+
 % Fonts and font encoding (T1 makes non-ASCII characters copyable from the PDF)
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -7,8 +21,12 @@
 % Better justification and fewer overfull lines
 \usepackage{microtype}
 
-% Language (the main language is selected in config/metadata.tex)
-\usepackage[english,ngerman,main=\ifgerman ngerman\else english\fi]{babel}
+% Language (the last language is the main language, see config/metadata.tex)
+\ifgerman
+    \usepackage[english,ngerman]{babel}
+\else
+    \usepackage[ngerman,english]{babel}
+\fi
 \usepackage{csquotes}
 
 % Page layout and margins
@@ -76,7 +94,7 @@
 \usepackage{comment}
 
 % To-do notes (only shown in draft mode, see config/metadata.tex)
-\usepackage[\ifDraft\else disable,\fi\ifgerman ngerman\else english\fi]{todonotes}
+\usepackage{todonotes}
 
 % Appendix
 \usepackage{appendix}
@@ -86,7 +104,10 @@
 \usepackage{bookmark}
 
 % Clever references (\cref) with automatic names, e.g., "Abbildung 3.1"
-\usepackage[\ifgerman ngerman\else english\fi,capitalise,noabbrev,nameinlink]{cleveref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
 
 % Glossaries: abbreviations and symbols (loaded after hyperref)
+% datatool (loaded by glossaries) v3 or newer: skip its localisation, which is not
+% needed here and warns about missing support for German
+\IfFileExists{datatool-base-2019-09-27.sty}{\PassOptionsToPackage{nolocale}{datatool-base}}{} % chktex 8
 \usepackage[nopostdot,nogroupskip,toc,acronym,nomain,symbols]{glossaries-extra}

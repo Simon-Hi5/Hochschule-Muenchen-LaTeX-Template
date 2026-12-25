@@ -138,6 +138,16 @@
 \algrenewcommand\algorithmicrequire{\AlgorithmInputName}
 \algrenewcommand\algorithmicensure{\AlgorithmOutputName}
 
+% Fix right-aligned comments (\Comment) in PDF/A mode with LaTeX 2025 or newer:
+% \DocumentMetadata loads a new math handling that captures the display math
+% used by \tabto (tabto package, loaded by algpseudocodex) to measure the line.
+\makeatletter
+\patchcmd{\tabto}
+{\everydisplay{}\everymath{}}
+{\everydisplay{}\everymath{}\csname tex_everydisplay:D\endcsname{}\csname tex_everymath:D\endcsname{}}
+{}{\PackageWarning{thesis}{Patching \string\tabto\space failed}}
+\makeatother
+
 % -----------------------------------------------------------------------------
 % Code listings
 % -----------------------------------------------------------------------------
